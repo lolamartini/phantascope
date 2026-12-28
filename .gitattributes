@@ -1,0 +1,6 @@
+*.bat -text
+*.ps1 -text
+dist/* -diff
+vendor/** -diff linguist-vendored
+examples/audio.js linguist-generated -diff
+instruments/audio.js linguist-generated -diff

@@ -1,0 +1,14 @@
+{
+  "name": "phantascope",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A sound studio in one web page",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "node tests/run.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
