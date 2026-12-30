@@ -7,9 +7,9 @@
 
 <p align="center">A free sound studio in a single web page.<br>Make sounds from mathematics, hide pictures inside them, write and record music, and mix it all together.</p>
 
-![The Sound lab, showing stars, a cat on a crescent moon, a sleepy cloud and a shooting star hidden in a sound](docs/sound-lab.jpg)
+![Two charts of frequency against time. The first holds drawings of stars, a cat on a crescent moon, a cloud and a shooting star. The second is the spectrogram of the finished sound, with the same drawings in the same places](docs/picture-to-sound.jpg)
 
-The cat, the moon and the stars in that picture are not decoration. They are the sound: each one is
+The cat, the moon and the stars in the lower chart are not decoration. They are the sound: each one is
 drawn in time and pitch, and anyone who opens the audio in a spectrogram viewer will find it.
 
 > [!WARNING]
@@ -50,11 +50,15 @@ sounds never leave your computer.
 
 Curious about the maths? Click the small dagger (†) beside a name. Lost? Click **Guide**.
 
-| Hiding a whale and friends | Designing a light show |
+| Hiding a cat on the moon | Hiding a whale and friends |
 |---|---|
-| ![The Sound lab with a whale, a jellyfish and three fish hidden in a sound](docs/whale.jpg) | ![The Lights room playing a blue pattern in time with a song](docs/lights.jpg) |
+| ![The Sound lab, showing stars, a cat on a crescent moon, a sleepy cloud and a shooting star hidden in a sound](docs/sound-lab.jpg) | ![The Sound lab with a whale, a jellyfish and three fish hidden in a sound](docs/whale.jpg) |
 | **Writing a canon** | **Mixing it** |
 | ![The Score room with a piano part](docs/score.jpg) | ![The Mix room with four tracks playing](docs/mix.jpg) |
+
+**Designing a light show**
+
+![The Lights room playing a blue pattern in time with a song](docs/lights.jpg)
 
 ## Browsers
 
