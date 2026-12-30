@@ -50,6 +50,6 @@ go(async t => {
   await p.click('#exportFilm');
   await p.waitForFunction(() => /^Writing/.test(document.querySelector('#status').textContent));
   await p.click('text=Cancel');
-  await p.waitForFunction(() => /Cancelled|exported/.test(document.querySelector('#status').textContent));
-  ok('cancel', /Cancelled/.test(await t.st()), await p.evaluate(() => String(FILES['Test 5.1.wav']).slice(0, 20)));
+  await p.waitForFunction(() => /Canceled|exported/.test(document.querySelector('#status').textContent));
+  ok('cancel', /Canceled/.test(await t.st()), await p.evaluate(() => String(FILES['Test 5.1.wav']).slice(0, 20)));
 });

@@ -43,7 +43,7 @@ H.go(
     p.once('filechooser', () => {});
     await p.selectOption('#where', 'file');
     await wait(300);
-    ok('cancelling the file picker changes nothing', (await p.inputValue('#where')) === 'project');
+    ok('canceling the file picker changes nothing', (await p.inputValue('#where')) === 'project');
     await p.click('#roomLights >> text=Fill screen');
     await wait(700);
     const s = await p.evaluate(() => { const R = document.querySelector('#roomLights').shadowRoot, b = R.querySelector('#panel').getBoundingClientRect(); return [!!document.fullscreenElement, Math.round(b.width - innerWidth), Math.round(b.height - innerHeight)]; });

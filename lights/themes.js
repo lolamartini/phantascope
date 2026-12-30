@@ -1,10 +1,10 @@
-// Themes: rules that choose looks and colours from the music itself, so that one theme fits any song.
+// Themes: rules that choose looks and colors from the music itself, so that one theme fits any song.
 const LUMI_THEMES = (() => {
   const { min, max, abs } = Math, cl = v => v < 0 ? 0 : v > 1 ? 1 : v, MOODS = { calm: 'Quiet parts', mid: 'Steady parts', big: 'Big parts', hit: 'The moment it takes off' };
   // how full a moment sounds, from what the ear reports
   const full = f => 0.55 * f.level + 0.25 * f.bass + 0.2 * f.high;
   const hsl = (h, s, l) => { h = ((h % 1) + 1) % 1; const q = k => { const a = (k + h * 12) % 12; return Math.round(255 * (l - s * min(l, 1 - l) * max(-1, min(a - 3, 9 - a, 1)))).toString(16).padStart(2, '0'); }; return '#' + q(0) + q(8) + q(4); };
-  // colours grown from the sound: dark sounds are blue and violet, bright ones pink and gold, and fuller music spreads them wider
+  // colors grown from the sound: dark sounds are blue and violet, bright ones pink and gold, and fuller music spreads them wider
   const grown = (pitch, e) => { const h = 0.6 + Math.round(cl(pitch) * 20) / 20 * 0.55, w = 0.1 + Math.round(e * 5) / 5 * 0.16; return [hsl(h - w * 0.5, 0.85, 0.3), hsl(h, 0.9, 0.58), hsl(h + w, 0.95, 0.65), hsl(h + w * 1.6, 1, 0.84)]; };
   // One step for each bar. The same rules run ahead of time for a finished song and live for a microphone.
   function director(theme) {

@@ -21,7 +21,7 @@ go(async t => {
   await p.evaluate(() => (window.refuse = 'AbortError'));
   await p.click('#wav');
   await p.waitForFunction(() => document.querySelector('#status').textContent === 'Not saved.');
-  ok('cancelling saves nothing', true);
+  ok('canceling saves nothing', true);
   await p.evaluate(() => (window.refuse = 'SecurityError'));
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('#wav')]);
   ok('otherwise downloads under its own name', d.suggestedFilename() === 'Door in the fog.wav', d.suggestedFilename());

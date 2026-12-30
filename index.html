@@ -17,15 +17,15 @@
       <button data-r="score" title="Write music on a piano roll">Score</button>
     </div>
     <div role="group" aria-label="Put it together"><span>Finish</span>
-      <button data-r="arrange" title="Put sounds, music and recordings together on a timeline">Arrange</button>
+      <button data-r="arrange" title="Put sounds, music, and recordings together on a timeline">Arrange</button>
       <button data-r="mix" title="Balance the tracks">Mix</button>
-      <button data-r="lights" title="Design light shows that dance to your music, for LED panels, a second screen or a video">Lights</button>
+      <button data-r="lights" title="Design light shows that dance to your music, for LED panels, a second screen, or a video">Lights</button>
       <button data-r="deliver" title="Check loudness and write the finished file">Export</button>
     </div>
   </div>
   <div class="bar">
     <button id="examplesBtn" title="Finished pieces to play and take apart">Examples</button>
-    <button id="openPatch" title="Open a project, a single sound or a MIDI file">Open</button>
+    <button id="openPatch" title="Open a project, a single sound, or a MIDI file">Open</button>
     <button id="saveFilm" title="One file holding the whole project, sound included">Save project</button>
     <details id="more" class="menu"><summary>Menu</summary><div>
       <button id="newProj">New project</button>
@@ -134,7 +134,7 @@
       <button id="loop" class="on" aria-pressed="true">Loop</button>
       <button id="view" title="Switch between a log pitch axis, a linear one, and the waveform">Log scale</button>
       <button id="whole" hidden>Show whole sound</button>
-      <button id="shapeBtn" title="Reshape the whole spectrum: boost, cut and shift frequencies">Shape spectrum</button>
+      <button id="shapeBtn" title="Reshape the whole spectrum: boost, cut, and shift frequencies">Shape spectrum</button>
       <button id="revealMix" title="Hide the picture and watch it appear as the mix plays">Reveal this mix</button>
       <div id="tools" role="group" aria-label="Paint tools">
         <button data-tool="select" class="on" aria-pressed="true" title="Click to jump, drag the image box">Select</button>
@@ -193,7 +193,7 @@
 </main>
 <template id="lightsRoom">
   <link rel="stylesheet" href="lights/style.css">
-  <div id="topline"><div id="tabs" role="group" aria-label="Parts of the Lights room"><button data-t="design" title="Stack patterns, choose colours, and let the music move them">Looks</button><button data-t="theme" title="Rules that suit any song">Theme</button><button data-t="show" title="Place looks along one song by hand">Show</button><button data-t="connect" title="LED panels, another screen, or a video">Connect</button></div>
+  <div id="topline"><div id="tabs" role="group" aria-label="Parts of the Lights room"><button data-t="design" title="Stack patterns, choose colors, and let the music move them">Looks</button><button data-t="theme" title="Rules that suit any song">Theme</button><button data-t="show" title="Place looks along one song by hand">Show</button><button data-t="connect" title="LED panels, another screen, or a video">Connect</button></div>
     <label>Listening to <select id="where"><option value="project">This project</option><option value="open">A music file…</option><option value="file" hidden>The music file</option><option value="tune">The test tune</option><option value="mic">The microphone</option><option value="pc">This computer</option></select></label><span id="ears" aria-hidden="true"></span><span id="songInfo"></span><button id="keepSong" class="mini" hidden title="Put this song on the timeline, so it is saved with the project">Add to project</button></div>
   <aside id="lookShelf" aria-label="Looks"></aside>
   <div id="stage"><canvas id="panel" aria-label="Your lights"></canvas><div id="stagebar"></div></div>

@@ -30,7 +30,7 @@ function LUMI_SOUND() {
     };
     return f;
   }
-  // the gap between beats that explains the most onsets, leaning gently towards 120
+  // the gap between beats that explains the most onsets, leaning gently toward 120
   function tempo(O) {
     const m = O.reduce((a, v) => a + v, 0) / O.length, x = O.map(v => v - m), ac = l => { let s = 0; for (let i = l; i < x.length; i++) s += x[i] * x[i - l]; return s / (x.length - l); }; let best = -1, lag = 30; const A = {};
     for (let l = 18; l <= 56; l++) { A[l] = ac(l) + 0.5 * ac(2 * l) + 0.25 * ac(4 * l); const w = A[l] * Math.exp(-0.5 * (Math.log2(FPS * 60 / l / 120) / 0.5) ** 2); if (w > best) { best = w; lag = l; } }
@@ -54,7 +54,7 @@ function LUMI_SOUND() {
     for (const i of nov.map((_, i) => i).sort((a, b) => nov[b] - nov[a])) if (nov[i] > mean * 1.25 && cut.every(c => Math.abs(c - i) >= 4)) cut.push(i); cut.sort((a, b) => a - b); T.parts = cut.map((c, i) => { const a = avg(c, cut[i + 1] ?? bars.length); return { t: i ? bars[c].t : 0, power: a[12] / 2 + a[13] / 3 }; });
     return T;
   }
-  // a short tune to try things with: everything in it is a sum of sines, saws and noise
+  // a short tune to try things with: everything in it is a sum of sines, saws, and noise
   function tune(rate) {
     const bpm = 118, b = 60 / bpm, bars = 36, n = Math.ceil((bars * 4 * b + 2) * rate), L = new Float32Array(n), R = new Float32Array(n), hz = m => 440 * Math.pow(2, (m - 69) / 12); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 1073741823.5 - 1;
     const add = (t, d, fn, g, pan) => { const a = Math.round(t * rate), m = Math.min(n - a, Math.round(d * rate)), l = g * Math.cos((pan + 1) * Math.PI / 4), r = g * Math.sin((pan + 1) * Math.PI / 4); for (let i = 0; i < m; i++) { const v = fn(i / rate, i); L[a + i] += v * l; R[a + i] += v * r; } };

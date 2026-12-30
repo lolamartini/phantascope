@@ -1,5 +1,5 @@
 // Finished pieces to open and take apart. Each one leans on a different part of Phantascope, and is built here from the
-// same layers, scores and tracks that a person would use. The recordings are in examples/audio (see examples/CREDITS.md).
+// same layers, scores, and tracks that a person would use. The recordings are in examples/audio (see examples/CREDITS.md).
 function PHANTASCOPE_EXAMPLES(T) {
   'use strict';
   const { D, MX, layer, base, picture, region, plain, newId } = T;
@@ -45,9 +45,9 @@ function PHANTASCOPE_EXAMPLES(T) {
           { dur: 10, region: { loose: true }, pics: [[w, 2.4, 5, 2500, 12000, { flip: true }]], sigil: { glow: 0.6, carve: 0.6, harm: 0, jitter: 0.8, smear: 0.05 }, space: { mix: 0.3, decay: 6 } })], tracks: four(), trk: 3 };
       }
     }, {
-      id: 'machine', name: 'Machine that dreams', room: 'lab', about: 'Pendulums, a cellular automaton and bells, with their settings drawn as curves so nothing stays still.', feature: 'Maths engines and curves',
+      id: 'machine', name: 'Machine that dreams', room: 'lab', about: 'Pendulums, a cellular automaton, and bells, with their settings drawn as curves so nothing stays still.', feature: 'Math engines and curves',
       tip: 'Every sound here is an equation. The lit wavy buttons mark sliders that move by themselves along a curve.',
-      steps: [['Click a lit wave beside a slider to see its curve, then drag the points.', '#layers .ctl .auto[aria-pressed=true]'], ['Press Play and watch the pendulums draw.', '#scope'], ['The small dagger beside a name explains the maths.', '#layers button.dagger']],
+      steps: [['Click a lit wave beside a slider to see its curve, then drag the points.', '#layers .ctl .auto[aria-pressed=true]'], ['Press Play and watch the pendulums draw.', '#scope'], ['The small dagger beside a name explains the math.', '#layers button.dagger']],
       async make() {
         const h = layer('harmono', { freq: 110, rx: 2, ry: 3, second: 0.12, r2: 5 }, { seed: 4, gain: -12, fin: 0.15, fout: 0.3 }), a = layer('automaton', { rule: 110, cells: 20, rate: 1.5, freq: 110, scale: 'pentatonic', glide: 0.9, tilt: 1.4 }, { seed: 8, gain: -13, fin: 0.35, fout: 0.25 }), b = layer('bell', { freq: 220, ratio: 2.76, index: 1.2, ring: 6, soft: 0.09, strikes: 0.6, spread: 0.8 }, { seed: 15, gain: -10 });
         const loud = (l, pts) => { l.auto = l.auto || {}; const g = D.COMMON.find(p => p.k === 'gain'); l.auto.gain = pts.map(([t, v]) => [t, (v - g.min) / (g.max - g.min)]); };
@@ -105,7 +105,7 @@ function PHANTASCOPE_EXAMPLES(T) {
         return { reels: [clip('Damaged tape', { L, R: null }, 0, { track: 0 }), clip('Clean original', v, 12, { track: 0, mute: true })], tracks: four(), marks: [{ t: 12, name: 'Clean original', note: 'Unmute it to compare' }], trk: 0, focus: 0 };
       }
     }, {
-      id: 'gold', name: 'The gold train', room: 'mix', about: 'A short sound film about a real train robbery in 1855: narration, train, rain, heartbeat and music.', feature: 'Mixing and delivering a film',
+      id: 'gold', name: 'The gold train', room: 'mix', about: 'A short sound film about a real train robbery in 1855: narration, train, rain, heartbeat, and music.', feature: 'Mixing and delivering a film',
       tip: 'Everything comes together here. The music and the train step back whenever the narrator speaks.',
       steps: [['Press Play, then set Duck to 0 on the Music strip to hear why it is there.', '#roomMix', null, 'mix'], ['Try an effect on the narrator, or switch Speakers to 5.1 surround.', '#speakers', null, 'mix'], ['A keyhole is hidden in the heartbeat. Double-click that block to find it.', '#arrScroll', null, 'arrange'], ['When you like it, Export measures it and writes the finished file.', '#exportFilm', null, 'deliver']],
       async make() {

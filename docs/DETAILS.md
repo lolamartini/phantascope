@@ -8,7 +8,7 @@ Make (these show the *shelf*, every sound and score you have made):
 
 - **Sound lab** – the heart of Phantascope, described below.
 - **Score** – a piano roll with ten instruments and note transforms. Seven instruments are recordings
-  of real ones and three are synthesised. *Play live* plays them from the computer's keys or a MIDI
+  of real ones and three are synthesized. *Play live* plays them from the computer's keys or a MIDI
   keyboard, and records notes, or a guitar or voice, over the score. *With the song* plays every other part around the open one, while listening
   and while recording; after an edit only the open part is mixed again. Scores open from and save to MIDI files.
   *Click adds* writes whole chords in the key, and *Other parts* shows the rest of the song's notes behind the open one.
@@ -18,17 +18,17 @@ Finish (these show the timeline; sounds not placed yet wait above it):
 - **Arrange** – drag sounds in, import recordings, move, trim, fade, split; a video that
   plays in step; markers and a spotting list; microphone recording against picture, round a *Loop* if one is on, one take each time; and a
   repair bench (noise, hum, stretch, pitch, speed, phone, wall, radio).
-- **Mix** – per-track tone, compression, ducking under dialogue, pan and a shared
+- **Mix** – per-track tone, compression, ducking under dialogue, pan, and a shared
   room; eleven effects in any order, one of which is a formula you write; stereo or
   5.1 surround, with a headphone preview; group and master faders; volume lines.
-- **Lights** – patterns that follow the music, for LED grids, strips and rings, this screen, another one or a video.
-  A *look* stacks up to six patterns, and any slider can be moved by the bass, the claps, the beat and so on. *Pattern maker*
-  crosses two shapes and says which notes light which places; *Formula* is the same thing written as maths. A *theme* sorts looks into
-  quiet, steady and big parts and picks between them by weighing each bar of a song against the rest, so it needs no setting up
+- **Lights** – patterns that follow the music, for LED grids, strips, and rings, this screen, another one, or a video.
+  A *look* stacks up to six patterns, and any slider can be moved by the bass, the claps, the beat, and so on. *Pattern maker*
+  crosses two shapes and says which notes light which places; *Formula* is the same thing written as math. A *theme* sorts looks into
+  quiet, steady, and big parts and picks between them by weighing each bar of a song against the rest, so it needs no setting up
   for a new song. A *show* places looks along one song by hand. Lights talk to WLED by Adalight over USB or DDP over a WebSocket.
   Flashes of the whole panel are held to three a second unless that is switched off, and a power limit caps the current.
 - **Export** – loudness to ITU-R BS.1770, a true-peak limiter, 48 kHz 24-bit WAV,
-  stems that add up to the mix, a cue sheet and a spotting list. 5.1 files are ordered
+  stems that add up to the mix, a cue sheet, and a spotting list. 5.1 files are ordered
   L R C LFE Ls Rs, with an optional stereo fold-down. Files past 4 GB are RF64.
 
 In the code, a sound that is on the shelf but not on the timeline has `loose: true`.
@@ -39,14 +39,14 @@ Outside plugins (VST, AU) cannot be loaded, because browsers do not allow it.
 
 Five looks (Velvet, Fog, Tide, Moss, X-ray) are sets of variables at the top of
 `style.css`. Surfaces are soft; anything you read sound from is a dark "well", with its
-own `--c-` colours. The typefaces in `fonts/` are Nunito and Young Serif (SIL OFL 1.1).
+own `--c-` colors. The typefaces in `fonts/` are Nunito and Young Serif (SIL OFL 1.1).
 
 ## Logo
 
-`logo/` holds the mark, the full logo for dark and light backgrounds, an app icon and a
+`logo/` holds the mark, the full logo for dark and light backgrounds, an app icon, and a
 favicon. The name comes from a spinning toy of the 1830s: a disc with slots in its rim that
 made still pictures move. Here the picture on the disc is a pair of sound waves, and in the
-header they roll while something plays. The official colours are Dusk (`#ffe9c9`, `#ff8f6b`,
+header they roll while something plays. The official colors are Dusk (`#ffe9c9`, `#ff8f6b`,
 `#8f7bff` on `#1d1533`); the app swaps in a matching set for each look. The lettering is
 Young Serif (SIL OFL 1.1), converted to outlines.
 
@@ -56,12 +56,12 @@ Young Serif (SIL OFL 1.1), converted to outlines.
 - `mix.js` – the mixer graph (one builder for playback and export), effects, meter, limiter,
   resampler, WAV writer. Export runs the last four in workers, in 30-second pieces.
 - `midi.js` – reading and writing MIDI files.
-- `vendor/` – other people's code, each under its own licence. See its README.
+- `vendor/` – other people's code, each under its own license. See its README.
 - `tools.js` – drives the tools in `vendor/tools`. `build.py` packs each with it, compressed, into `vendor/tools.js`,
   and the page unpacks one into its own worker the first time it is wanted.
 - `windows/` – the script that adds a desktop shortcut.
 - `app.js` – the timeline, the Sound lab, saving. `suite.js` – the other rooms.
-- `lights/` – the Lights room: `sound.js` hears tempo, beats and bands, `patterns.js` draws, `engine.js` mixes and sends,
+- `lights/` – the Lights room: `sound.js` hears tempo, beats, and bands, `patterns.js` draws, `engine.js` mixes and sends,
   `themes.js` chooses, `room.js` is the screen. Formulas are parsed, never run as code.
 - `instruments/` – the recorded notes, one MP3 per instrument, and `map.json`, which says where each note
   starts, how far out of tune it is and where it loops. `audio.js` is made from them by `build.py`.
@@ -74,7 +74,7 @@ Young Serif (SIL OFL 1.1), converted to outlines.
 ## What the Sound lab does
 
 - **Layers** – stack any number of engines:
-  - *Swarm* – detuned partials (random cluster, harmonic, golden-ratio or prime spacing)
+  - *Swarm* – detuned partials (random cluster, harmonic, golden-ratio, or prime spacing)
   - *Endless* – Shepard–Risset glide that falls or rises forever
   - *Attractor* – voices riding a Lorenz or Rössler orbit, diverging from unison
   - *Resonator* – struck and bowed modal bodies (bar, membrane, bell, plate)
@@ -99,13 +99,13 @@ Young Serif (SIL OFL 1.1), converted to outlines.
   spectrogram where you draw how that setting changes over the sound.
 - **Reveal** – load any audio file (or the current mix) and watch its
   spectrogram develop left to right as it plays, showing whatever is hidden in it.
-  Zoom, pan, *Fit to picture*, black point and contrast help it sit nicely.
+  Zoom, pan, *Fit to picture*, black point, and contrast help it sit nicely.
 - **Length** – a sound can run up to five minutes and knows where it starts in
   the film, so timecodes and a reversed narration clip carry on from sound to
   sound. Scroll to zoom the timeline. *Export stems* writes the layer bed and
   the pictures as separate files; *Loudness: keep fixed* stops level jumps
   between sounds.
-- **Project file** – *Save project* keeps everything, recordings and video included, in one
+- **Project file** – *Save project* keeps everything, recordings, and video included, in one
   `.phantascope` file. Work is also kept in the browser between visits, with up to twelve
   earlier versions.
 - **Words and Mirror** – typed words become a picture; Mirror flips a picture
@@ -118,17 +118,17 @@ Young Serif (SIL OFL 1.1), converted to outlines.
 - **Shape spectrum** – an FFT editor under the picture. Click to add a bell,
   drag up to boost or down to cut, scroll to change its width; *Shift* moves
   every frequency by a fixed number of hertz.
-- **Views** – the view button cycles log, linear and waveform; the scope has
-  Figure, Wave, Spectrum and Delay modes.
-- **Margin notes** – the small † beside a name opens the maths behind it.
+- **Views** – the view button cycles log, linear, and waveform; the scope has
+  Figure, Wave, Spectrum, and Delay modes.
+- **Margin notes** – the small † beside a name opens the math behind it.
 - **Arrangement** – sounds sit on tracks in Arrange and Mix. Drag them in time
   or onto another track, overlap them, set each one's level; *Play all* plays
   the whole arrangement and *Export mix* mixes it to one WAV. Each sound
   remembers its own editor view.
 - **More engines** – Wind, Bell (FM), Pulse (Euclidean rhythm), Crackle
-  (Poisson clicks) and Clip (your own audio played forwards). Clip, Reverse
+  (Poisson clicks) and Clip (your own audio played forward). Clip, Reverse
   and Stretch can record straight from the microphone.
-- **Tape wear** – wow, flutter, age, dropouts and hiss on the finished sound.
+- **Tape wear** – wow, flutter, age, dropouts, and hiss on the finished sound.
 - **Undo** – Ctrl+Z / Ctrl+Shift+Z for everything except paint, which has its
   own undo while a paint tool is selected.
 - **Ready-made curves** – an automation lane can be filled with a rise, a

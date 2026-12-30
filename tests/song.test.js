@@ -39,7 +39,7 @@ go(async t => {
   await p.fill('[aria-label=bpm]', '100');
   await p.keyboard.press('Enter');
   await p.click('#tempoDlg >> text=Cancel');
-  ok('cancelling changes nothing', (await bpm()) === '88,88,88,88' && (await p.inputValue('[aria-label=bpm]')) === '88', await bpm());
+  ok('canceling changes nothing', (await bpm()) === '88,88,88,88' && (await p.inputValue('[aria-label=bpm]')) === '88', await bpm());
   // loudness of notes
   await p.locator('.rollwrap').scrollIntoViewIfNeeded();
   const v = await p.locator('#vel').boundingBox();

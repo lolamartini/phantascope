@@ -2,7 +2,7 @@
   'use strict';
   const D = PHANTASCOPE_DSP(), SR = D.SR, COMMON = D.COMMON, MAXLEN = 300, MX = PHANTASCOPE_MIX(D.SR);
   const $ = s => document.querySelector(s);
-  // every drawing takes its colours from the chosen look, which lives in style.css
+  // every drawing takes its colors from the chosen look, which lives in style.css
   const C = {}, LOOKS = { velvet: ['Velvet', [[0, 0], [0.32, 62, 26, 78], [0.56, 168, 58, 108], [0.76, 246, 130, 104], [0.91, 255, 214, 160], [1, 255, 250, 236]]], fog: ['Fog', [[0, 0], [0.32, 66, 48, 112], [0.56, 122, 96, 186], [0.76, 206, 150, 214], [0.91, 252, 212, 226], [1, 255, 252, 250]]], tide: ['Tide', [[0, 0], [0.32, 10, 62, 82], [0.56, 24, 132, 138], [0.76, 118, 204, 170], [0.91, 250, 228, 160], [1, 255, 252, 236]]], moss: ['Moss', [[0, 0], [0.32, 50, 66, 30], [0.56, 122, 132, 44], [0.76, 222, 164, 72], [0.91, 250, 220, 160], [1, 255, 252, 238]]], xray: ['X-ray', [[0, 0], [0.3, 16, 42, 52], [0.55, 52, 104, 116], [0.75, 128, 178, 184], [0.9, 206, 232, 230], [1, 250, 255, 250]]] };
   const LUT = new Uint8Array(768), prefs = (() => { try { return JSON.parse(localStorage.getItem('eidolon-prefs')) || {}; } catch (e) { return {}; } })(), keepPrefs = () => { try { localStorage.setItem('eidolon-prefs', JSON.stringify(prefs)); } catch (e) { } };
   function setLook(k) {
@@ -387,7 +387,7 @@
   const keepBack = (id, a) => { audio.set(id, a); idb.set('a:' + id, a); };
   function removeSel() {
     if (exporting || !sel.size) return; storeCurrent(); recordFilm(); const curId = film.reels[film.cur].id; let back = 0;
-    // sounds and scores made here go back on the shelf rather than being destroyed; copies, pieces and recordings are deleted
+    // sounds and scores made here go back on the shelf rather than being destroyed; copies, pieces, and recordings are deleted
     for (const r of film.reels) if (sel.has(r.id) && r.kind !== 'audio' && !film.reels.some(o => !sel.has(o.id) && kin(o) === kin(r))) { Object.assign(r, { loose: true, piece: false, mute: false, cutL: 0, cutR: 0, fi: 0, fo: 0 }); sel.delete(r.id); back++; }
     const labs = film.reels.filter(r => isLab(r) && !sel.has(r.id));
     film.reels = film.reels.filter(r => !sel.has(r.id)); const n = sel.size; sel.clear();
@@ -454,7 +454,7 @@
     save(); buildFilm(); refilm();
   }
 
-  // undo and redo for the arrangement, the mix and the score
+  // undo and redo for the arrangement, the mix, and the score
   let fh = [], fhp = -1;
   const lightKey = () => JSON.stringify([film.tracks, film.mix, film.marks, film.loop || 0, film.tempo || 0, film.lights || 0, film.reels.map((r, i) => [Object.assign({}, r, { b: 0, stale: 0 }), pOf(i).filmStart, r.kind ? r.b.patch.dur : 0])]);
   function recordFilm() {
@@ -501,7 +501,7 @@
     try { for (let j = 0; j < need.length; j++) { omen = `Preparing sound ${j + 1} of ${need.length}`; await switchReel(need[j]); } if (film.cur !== keep) await switchReel(keep); }
     finally { exporting = false; document.body.classList.remove('exporting'); }
   }
-  // the sound of each track between two moments, before the mixer: region level, fades and volume line applied
+  // the sound of each track between two moments, before the mixer: region level, fades, and volume line applied
   async function trackChunk(t, len, only) {
     const n = Math.round(len * SR), a0 = Math.round(t * SR), T = film.tracks.map(() => null);
     for (const i of only && only.also ? [...onFilm(), film.reels.findIndex(r => r.id === only.also)] : onFilm()) {
@@ -675,7 +675,7 @@
         if (long && a.R) for (let i = 0; i < a.L.length; i++) a.L[i] = (a.L[i] + a.R[i]) * 0.5;   // long clips are kept in mono to save memory
         load(name, long || !a.R ? [a.L] : [a.L, a.R]);
         if (a.cut) status('Only the first 20 minutes of that clip were loaded. Cut longer narration into one file per sound.');
-      } catch (e) { status('Could not read that audio. Try WAV, MP3 or OGG.'); }
+      } catch (e) { status('Could not read that audio. Try WAV, MP3, or OGG.'); }
     };
     file.onchange = () => { const f = file.files[0]; if (f) take(f, f.name); };
     const recording = rec && rec.layer === l;
@@ -915,7 +915,7 @@
     buildImages(); drawOverlay(); schedule();
   }
 
-  // ---------- the maths inside a layer, drawn on its card ----------
+  // ---------- the math inside a layer, drawn on its card ----------
   let mandel = null;
   const MB = { x0: -2.15, x1: 0.75, y0: -1.2, y1: 1.2, w: 300, h: 180 };
   function mandelImage() {
@@ -1291,19 +1291,19 @@
   async function revealFile(f) {
     status('Reading ' + f.name + '…', true);
     try { const a = await decode(f, 600); enterReveal(a.L, a.R || a.L, f.name); status(f.name + (a.cut ? ', first 10 minutes' : '')); }
-    catch (e) { status('Could not read that audio file. Try WAV, MP3 or OGG.'); }
+    catch (e) { status('Could not read that audio file. Try WAV, MP3, or OGG.'); }
   }
 
 
-  // ---------- margin notes: the maths behind each part, shown only when asked for ----------
+  // ---------- margin notes: the math behind each part, shown only when asked for ----------
   const NOTES = {
-    bench: ['Taking a clip apart', 'X(t, f) = |X| · e^(iφ)', 'Noise, Stretch and Pitch all work on short overlapping Fourier transforms of the clip. Noise reduction measures the average spectrum of the quietest tenth of the clip, and turns down any frequency that is not clearly above it.', 'Stretching writes the same spectra further apart. The magnitudes can be reused as they are, but the phases must be advanced so that each partial carries on smoothly, which is what a phase vocoder does. Pitch is a stretch followed by a change of speed that undoes the change in length. The stretching itself is done by Signalsmith Stretch. A natural voice keeps its formants, the resonances of the throat, where they were while the notes move.', 'Voice is RNNoise, a small network trained by Jean-Marc Valin and Xiph to tell speech from everything else. Every hundredth of a second it sets the level of 22 frequency bands. Turn into notes is Basic Pitch, from Spotify: it looks at two seconds at a time and marks which of the 88 piano keys are sounding and which have just begun. Both only listen. Neither makes any sound of its own.'],
+    bench: ['Taking a clip apart', 'X(t, f) = |X| · e^(iφ)', 'Noise, Stretch, and Pitch all work on short overlapping Fourier transforms of the clip. Noise reduction measures the average spectrum of the quietest tenth of the clip, and turns down any frequency that is not clearly above it.', 'Stretching writes the same spectra further apart. The magnitudes can be reused as they are, but the phases must be advanced so that each partial carries on smoothly, which is what a phase vocoder does. Pitch is a stretch followed by a change of speed that undoes the change in length. The stretching itself is done by Signalsmith Stretch. A natural voice keeps its formants, the resonances of the throat, where they were while the notes move.', 'Voice is RNNoise, a small network trained by Jean-Marc Valin and Xiph to tell speech from everything else. Every hundredth of a second it sets the level of 22 frequency bands. Turn into notes is Basic Pitch, from Spotify: it looks at two seconds at a time and marks which of the 88 piano keys are sounding and which have just begun. Both only listen. Neither makes any sound of its own.'],
     score: ['Equal temperament', 'f = 440 · 2^((n − 69) / 12)', 'Every semitone multiplies the frequency by the same amount, the twelfth root of two.', 'Turning a melody upside down reflects it about its first note, and playing it backwards reflects it in time. Composers have used both for centuries, and together they form a small symmetry group. The chaotic melody iterates x → 3.86 x (1 − x) and reads each x as a step of the scale. A Euclidean rhythm spreads its hits as evenly as whole steps allow.'],
     eq: ['Filters', 'H(z) = (b₀ + b₁z⁻¹ + b₂z⁻²) / (1 + a₁z⁻¹ + a₂z⁻²)', 'Each tone control is a filter with two poles and two zeros. Moving them around the unit circle decides which frequencies are lifted and which are lowered.'],
     comp: ['Compression', 'out = T + (in − T) / R, in decibels', 'Above the threshold T, every R decibels coming in give one decibel going out. The level is an average over about a hundredth of a second, so the shape of each wave survives and only its loudness changes.'],
     duck: ['Ducking', 'g = 10^(−duck / 20)', 'The loudness of every Dialogue track is turned into a signal between 0 and 1 that means someone is speaking. It is smoothed over a fraction of a second, and used to lower this track. The voice itself is never touched.'],
     fx: ['Effects in a row', 'y = f₃(f₂(f₁(x)))', 'Each effect hands its result to the next, so order matters: an echo of a distorted voice is not the same as a distorted echo. Move an effect earlier with its arrow.', 'Formula is an effect you write yourself. It is a transfer curve: x is the sound at one instant, and the answer replaces it. sin(3*x) folds loud peaks back on themselves, x^3 swallows quiet sounds, and round(x*8)/8 is a very old computer. Any constant offset is taken out for you.'],
-    surround: ['Surround', 'L² + R² + C² + Ls² + Rs² = constant', 'A 5.1 cinema has three speakers behind the screen, one on each side at the back, and a subwoofer. Moving a sound towards the back trades front for back along a quarter circle, cos θ and sin θ, so that the power stays the same on the way.', 'On headphones, each speaker is placed around your head with a measured response of a human ear, which is how you can hear behind you with two channels. It is only a preview: the exported file holds the six plain channels.'],
+    surround: ['Surround', 'L² + R² + C² + Ls² + Rs² = constant', 'A 5.1 cinema has three speakers behind the screen, one on each side at the back, and a subwoofer. Moving a sound toward the back trades front for back along a quarter circle, cos θ and sin θ, so that the power stays the same on the way.', 'On headphones, each speaker is placed around your head with a measured response of a human ear, which is how you can hear behind you with two channels. It is only a preview: the exported file holds the six plain channels.'],
     convolve: ['Convolution', 'y(t) = ∫ x(τ) h(t − τ) dτ', 'A room can be described by its answer to one click, h. Every instant of sound is a small click, so adding up all the answers gives the sound of the room. Here h is decaying noise, and Softness makes its high frequencies die first, as curtains do.'],
     lufs: ['Loudness', 'L = −0.691 + 10 log₁₀ Σ mean(z²)', 'Peak level says little about how loud something sounds. This follows ITU-R BS.1770: the sound is filtered to match the ear, squared, and averaged in blocks of 0.4 seconds. Silence is ignored, then anything more than 10 below the average is ignored too, and what is left is averaged again.', 'The highest peak is estimated between the samples as well as on them, because a player rebuilds the smooth curve that passes through them.'],
     swarm: ['Beating', 'sin a + sin b = 2 sin ½(a + b) · cos ½(a − b)', 'Two tones a few hertz apart sum to one tone whose loudness swells and fades at the difference between them. A swarm is many partials, each slightly off, beating against all the others at once, which the ear hears as slow movement inside a chord that never changes.', 'Golden spacing steps the partials by 0.618 of the base pitch, the golden ratio less one. The step is irrational, so they never fall into a harmonic series and the chord cannot settle.'],
@@ -1311,20 +1311,20 @@
     attractor: ['Strange attractors', 'ẋ = σ(y − x)   ẏ = x(ρ − z) − y   ż = xy − βz', 'Lorenz\'s three equations are fully determined and yet never repeat. Two starts that differ by a hair drift apart exponentially, which is what Butterfly sets: the voices begin almost in unison and lose each other.', 'The orbit is stepped with fourth-order Runge–Kutta, and its coordinates steer the pitch and tone of each voice.'],
     resonator: ['Modal synthesis', 'y(t) = Σ aₖ e^(−t/τₖ) sin 2π fₖ t', 'A struck object rings as a sum of decaying sine waves, and the ratios between them tell the ear what it is. A free bar rings at 1 : 2.76 : 5.40 : 8.93. A round skin follows the zeros of Bessel functions, 1 : 1.59 : 2.14 : 2.30. Each mode here is a two-pole filter, hit by strikes or rubbed by bow noise.'],
     logistic: ['The logistic map', 'x ← r x (1 − x)', 'One line of arithmetic, repeated. Below r = 3 it settles on one value. At 3 it starts to alternate between two, then four, then eight, and each doubling is heard as the pitch dropping an octave. The gaps between doublings shrink by Feigenbaum\'s constant, 4.669…, and past r ≈ 3.57 the sequence is chaos, with brief windows of order inside it.'],
-    automaton: ['Elementary cellular automata', 'rule 30 = 00011110₂', 'A row of cells, each on or off. A cell\'s next state depends on itself and its two neighbours: eight possible cases, so 2⁸ = 256 possible rules. The rule number written in binary is the lookup table. Rule 90 draws Sierpiński triangles, rule 30 is random enough to have been used as a random number generator, and rule 110 can compute anything. Each cell here switches one partial on or off.'],
+    automaton: ['Elementary cellular automata', 'rule 30 = 00011110₂', 'A row of cells, each on or off. A cell\'s next state depends on itself and its two neighbors: eight possible cases, so 2⁸ = 256 possible rules. The rule number written in binary is the lookup table. Rule 90 draws Sierpiński triangles, rule 30 is random enough to have been used as a random number generator, and rule 110 can compute anything. Each cell here switches one partial on or off.'],
     harmono: ['Lissajous figures', 'x = sin(at)   y = sin(bt + φ)', 'Two pendulums at right angles draw a closed figure whenever a : b is a ratio of whole numbers, and the same ratio is the musical interval you hear: 2 : 3 is a fifth, 4 : 5 a major third. Nudge one off and the figure slowly turns, which the ear hears as beating. Friction multiplies everything by e^(−t/τ), as in the Victorian drawing machine.'],
     orbit: ['Orbits of the Mandelbrot map', 'z ← z² + c,   z₀ = 0', 'Pick c and iterate. Inside the large heart-shaped region the orbit falls to a single point, which is near silence. In each bulb it cycles through a fixed number of points, giving a short repeating wave rich in harmonics. Close to the edge it wanders without repeating, which is noise. The interesting sounds are on the border.'],
-    wind: ['Coloured noise', 'S(f) ∝ 1 / f^β', 'White noise has equal power at every frequency, β = 0. Add up white noise as it goes and you get brown noise, β = 2, the path of a drunkard\'s walk. Darkness blends from one towards the other. A great many natural things, from river levels to heartbeats, sit in between at β ≈ 1.', 'The howl is two narrow resonances whose pitch is steered by slow sine waves of unrelated speeds, so the pattern does not repeat.'],
-    bell: ['Frequency modulation', 'y = sin(2π f t + I sin 2π r f t)', 'Bend the pitch of one sine wave with another, fast, and the result is not a wobble but a whole family of new tones at f ± k·rf. How loud each one is follows the Bessel functions Jₖ(I), so turning up the depth I spreads energy outwards through the overtones.', 'When r is not a whole number the new tones are not harmonics of anything, which is exactly what a bell is. John Chowning found this in 1967; it became the sound of the 1980s.'],
+    wind: ['Colored noise', 'S(f) ∝ 1 / f^β', 'White noise has equal power at every frequency, β = 0. Add up white noise as it goes and you get brown noise, β = 2, the path of a drunkard\'s walk. Darkness blends from one toward the other. A great many natural things, from river levels to heartbeats, sit in between at β ≈ 1.', 'The howl is two narrow resonances whose pitch is steered by slow sine waves of unrelated speeds, so the pattern does not repeat.'],
+    bell: ['Frequency modulation', 'y = sin(2π f t + I sin 2π r f t)', 'Bend the pitch of one sine wave with another, fast, and the result is not a wobble but a whole family of new tones at f ± k·rf. How loud each one is follows the Bessel functions Jₖ(I), so turning up the depth I spreads energy outward through the overtones.', 'When r is not a whole number the new tones are not harmonics of anything, which is exactly what a bell is. John Chowning found this in 1967; it became the sound of the 1980s.'],
     pulse: ['Euclidean rhythm', 'hit at step i when (i · k) mod n < k', 'Spread k hits over n steps as evenly as whole numbers allow. The procedure is Euclid\'s algorithm for the greatest common divisor, two and a half thousand years old, and it turns out to generate a large share of the world\'s dance rhythms: 3 in 8 is the Cuban tresillo, 5 in 8 the cinquillo, 5 in 12 a West African bell pattern.'],
-    crackle: ['A Poisson process', 'P(k clicks in time t) = (λt)ᵏ e^(−λt) / k!', 'Each instant has the same tiny chance of a click, whatever happened before. The gaps between clicks then follow an exponential law, and the process has no memory: after a long silence the next click is no more due than it ever was. Raindrops, radioactive decay and dust on a record all behave this way.'],
+    crackle: ['A Poisson process', 'P(k clicks in time t) = (λt)ᵏ e^(−λt) / k!', 'Each instant has the same tiny chance of a click, whatever happened before. The gaps between clicks then follow an exponential law, and the process has no memory: after a long silence the next click is no more due than it ever was. Raindrops, radioactive decay, and dust on a record all behave this way.'],
     wear: ['Wow and flutter', 'y(t) = x(t − d(t)),   pitch × (1 − d′(t))', 'The sound is read back through a delay whose length keeps changing. While the delay grows the sound arrives stretched and flat, while it shrinks it arrives squeezed and sharp, the same effect as a siren passing. Slow changes are wow, fast ones flutter. Age is a pair of simple filters, and dropouts are a gain that sags at random moments.'],
-    whisper: ['Source and filter', 'ah ≈ 730, 1090, 2440 Hz    ee ≈ 270, 2290, 3010 Hz', 'A vowel is not a pitch. It is a set of resonances of the throat and mouth, called formants, and the ear recognises a voice from those alone. Here breath noise and a low buzz pass through three resonators that glide from one vowel shape to another and never land on a word. Formants scale as one over the length of the throat, so a long throat sounds larger than any person.'],
+    whisper: ['Source and filter', 'ah ≈ 730, 1090, 2440 Hz    ee ≈ 270, 2290, 3010 Hz', 'A vowel is not a pitch. It is a set of resonances of the throat and mouth, called formants, and the ear recognizes a voice from those alone. Here breath noise and a low buzz pass through three resonators that glide from one vowel shape to another and never land on a word. Formants scale as one over the length of the throat, so a long throat sounds larger than any person.'],
     heart: ['A falling sine', 'y(t) = e^(−t/τ) sin 2π∫f,   f(t) = f₀(1 + 1.6 e^(−45t))', 'Each thump is a sine wave that starts high and falls to its resting pitch within a few hundredths of a second while it dies away. The second thump of each beat is quieter and a little higher. Unease stretches and shortens the gaps at random and sometimes drops a beat.'],
-    reverse: ['Time reversal', 'x(−t)  ⟷  X(f)*', 'Reversing a sound leaves the strength of every frequency exactly as it was and only flips the phases. So the colour is the same and all the timing is backwards: every decay becomes a swell, and consonants arrive after their own echoes. In a spectrogram the picture is simply mirrored left to right.'],
-    stretch: ['Extreme stretching', '|X(f)| kept,   phase ← random', 'A long slice of the sound is transformed, the strength of each frequency is kept and its phase is thrown away and replaced at random. The slices are then overlapped at a much slower rate. Everything that happened inside a slice is lost, so only the colour of the sound remains, smeared out for as long as you like.'],
-    pictures: ['The short-time Fourier transform', 'X(m, k) = Σₙ x[n + mH] w[n] e^(−2πikn/N)', 'A spectrogram cuts sound into overlapping frames and measures how much of each frequency is in each one. Running it backwards turns a picture into sound: each column of the picture becomes the strengths of one frame, bright meaning loud. Here N = 4096 and H = N/4, so a row is 10.8 Hz tall and a frame lasts 93 ms.', 'You cannot be sharp in both directions. Δt · Δf ≥ 1/4π, the same inequality as Heisenberg\'s, so fine detail in time blurs in pitch and the reverse. Breath randomises the phases: the picture is unchanged and the sound turns from ringing tones to hiss.'],
-    paint: ['Painting magnitudes', '|Y(m, k)| = |X(m, k)| · (1 − cut) + brush', 'Strokes are handled exactly like a picture: the canvas is a map of time against frequency, and what you draw is added to the strength of those frequencies in those frames. Cut multiplies them towards zero instead, removing whatever was there.'],
+    reverse: ['Time reversal', 'x(−t)  ⟷  X(f)*', 'Reversing a sound leaves the strength of every frequency exactly as it was and only flips the phases. So the color is the same and all the timing is backwards: every decay becomes a swell, and consonants arrive after their own echoes. In a spectrogram the picture is simply mirrored left to right.'],
+    stretch: ['Extreme stretching', '|X(f)| kept,   phase ← random', 'A long slice of the sound is transformed, the strength of each frequency is kept, and its phase is thrown away and replaced at random. The slices are then overlapped at a much slower rate. Everything that happened inside a slice is lost, so only the color of the sound remains, smeared out for as long as you like.'],
+    pictures: ['The short-time Fourier transform', 'X(m, k) = Σₙ x[n + mH] w[n] e^(−2πikn/N)', 'A spectrogram cuts sound into overlapping frames and measures how much of each frequency is in each one. Running it backwards turns a picture into sound: each column of the picture becomes the strengths of one frame, bright meaning loud. Here N = 4096 and H = N/4, so a row is 10.8 Hz tall and a frame lasts 93 ms.', 'You cannot be sharp in both directions. Δt · Δf ≥ 1/4π, the same inequality as Heisenberg\'s, so fine detail in time blurs in pitch and the reverse. Breath randomizes the phases: the picture is unchanged and the sound turns from ringing tones to hiss.'],
+    paint: ['Painting magnitudes', '|Y(m, k)| = |X(m, k)| · (1 − cut) + brush', 'Strokes are handled exactly like a picture: the canvas is a map of time against frequency, and what you draw is added to the strength of those frequencies in those frames. Cut multiplies them toward zero instead, removing whatever was there.'],
     room: ['A feedback delay network', 'g = 10^(−3d / T₆₀)', 'Eight delay lines of unrelated lengths feed back into one another through a mixing matrix that neither adds nor loses energy. A single click becomes thousands of echoes within a second. Each line is turned down by g on every pass, chosen so that a line of length d seconds has fallen by 60 dB after the Decay time.'],
     output: ['Saturation and width', 'y = tanh(g · x)      M = ½(L + R),  S = ½(L − R)', 'Drive bends the waveform through a tanh curve. Quiet parts pass almost untouched and peaks are squashed, which adds odd harmonics. Width splits the sound into what the two ears share and what differs between them, and scales the difference.'],
     scope: ['Four ways to look at a wave', 'Delay view: plot x(t) against x(t − τ)', 'Figure draws the left channel against the right. Wave is pressure against time. Spectrum is the strength of each frequency.', 'Delay is the odd one. Takens\' theorem says that plotting one signal against a delayed copy of itself rebuilds the shape of whatever system produced it. A steady tone draws a closed loop, chaos draws a tangle that never closes, and noise fills the square.'],
@@ -1335,7 +1335,7 @@
   function closeNote() { if (noteFor) noteFor.setAttribute('aria-expanded', 'false'); noteFor = null; noteBox.hidden = true; }
   function noteMark(key) {
     const N = NOTES[key]; if (!N) return null;
-    const b = h('button', { class: 'dagger', title: 'The maths behind this', 'aria-label': 'The maths behind this', 'aria-expanded': 'false' }, '†');
+    const b = h('button', { class: 'dagger', title: 'The math behind this', 'aria-label': 'The math behind this', 'aria-expanded': 'false' }, '†');
     b.onclick = e => {
       e.preventDefault(); e.stopPropagation(); if (noteFor === b) return closeNote(); closeNote();
       noteBox.textContent = ''; noteBox.append(h('h4', {}, N[0]), h('p', { class: 'eq' }, N[1]), ...N.slice(2).map(t => h('p', {}, t)));
@@ -1397,7 +1397,7 @@
       ['Sound lab builds sounds out of mathematics and hides pictures inside them. It is where you start.', '#rooms [data-r=lab]'],
       ['Score is a piano roll for writing music.', '#rooms [data-r=score]'],
       ['Both show your shelf: every sound and score you have made. Click one to open it. None of it is on the timeline until you say so.', '#shelf'],
-      ['Arrange, Mix, Lights and Export put several sounds together on a timeline: a song, a soundscape, a podcast or a film. You can ignore them if you only want single sounds.', '#rooms [data-r=arrange]'],
+      ['Arrange, Mix, Lights, and Export put several sounds together on a timeline: a song, a soundscape, a podcast, or a film. You can ignore them if you only want single sounds.', '#rooms [data-r=arrange]'],
       ['Double-click any block on the timeline to go back to where it was made.', '#arr']]],
     ['Your shelf', 'The row of sounds at the top of the Sound lab and Score.', [
       ['+ New sound starts from one plain layer. + New score starts an empty piano roll.', '#shelfNew'],
@@ -1416,7 +1416,7 @@
       ['In Export, choose where it is going and write the file.', '#exportFilm', 'deliver']]],
     ['Working on the timeline', 'Every sound is a block on a track.', [
       ['+ Audio brings files in on the highlighted track at the white line. You can also drop files where you want them.', '#impAudio'],
-      ['Drag a block to move it, and its edges to trim. Nothing is thrown away: pull the edge back out to recover it. Blocks snap to each other, to markers and to the white line. Hold Alt to stop that.', '#arr'],
+      ['Drag a block to move it, and its edges to trim. Nothing is thrown away: pull the edge back out to recover it. Blocks snap to each other, to markers, and to the white line. Hold Alt to stop that.', '#arr'],
       ['Drag the dot in a block\'s top corner to fade it. Shift and click selects several blocks.', '#arr'],
       ['Split cuts a block at the white line.', '#splitBtn'],
       ['Scroll with Ctrl held to zoom. Fit shows the whole timeline.', '#arrFit'],
@@ -1431,10 +1431,10 @@
       ['Record puts the microphone on the highlighted track while everything plays: a guitar part, a line of dialogue, footsteps. Wear headphones.', '#recBtn']]],
     ['Repairing and reshaping clips', 'Select an imported or recorded clip in Arrange to see these. Each can be undone, and Back to the original removes them all.', [
       ['Reduce learns the background noise from the quietest moments and turns it down. A little is usually better than a lot. The hum buttons remove mains buzz.', '.inspect', 'arrange'],
-      ['Voice is for speech in a noisy place. Keep holds on to the voice and turns down traffic, fans and typing. For music, use Noise instead.', '.inspect', 'arrange'],
-      ['Turn into notes listens to a guitar, a hum or a melody and writes it down as a score, for any instrument to play. It suits one clear instrument, and you should expect to correct a few notes.', '.inspect', 'arrange'],
+      ['Voice is for speech in a noisy place. Keep holds on to the voice and turns down traffic, fans, and typing. For music, use Noise instead.', '.inspect', 'arrange'],
+      ['Turn into notes listens to a guitar, a hum, or a melody and writes it down as a score, for any instrument to play. It suits one clear instrument, and you should expect to correct a few notes.', '.inspect', 'arrange'],
       ['Stretch changes length without pitch, Pitch changes pitch without length, and Speed changes both, like tape. Tick Keep a voice natural to raise or lower a voice without the chipmunk effect.', '.inspect', 'arrange'],
-      ['Down a phone, Through a wall and On an old radio put a sound somewhere else.', '.inspect', 'arrange'],
+      ['Down a phone, Through a wall, and On an old radio put a sound somewhere else.', '.inspect', 'arrange'],
       ['Take to the Sound lab uses the clip as a layer, so you can hide a picture in it or bury it. Print to a clip does the reverse for lab sounds and scores.', '.inspect', 'arrange']]],
     ['Writing music', 'The piano roll writes notes, and ten built-in instruments, or your own, play them.', [
       ['+ Score starts a new piece at the white line.', '#newScore'],
@@ -1453,7 +1453,7 @@
       ['To replace a part, turn off Keep old notes and set From bar to where it should begin. Only the stretch you play over is replaced.', '#roomScore', 'score'],
       ['Record my notes, under Play live, counts in one bar and writes down what you play. Record guitar or voice records real sound over the score instead, through a microphone or an audio interface. Wear headphones.', '#roomScore', 'score'],
       ['Stay in key keeps your notes on the scale you chose. Rows outside it are darker.', '#roomScore', 'score'],
-      ['Transform swings or loosens notes, turns them backwards or upside down, answers them as a canon, or adds chaotic, random-walk or Euclidean patterns to edit.', '#roomScore', 'score'],
+      ['Transform swings or loosens notes, turns them backwards or upside down, answers them as a canon, or adds chaotic, random-walk, or Euclidean patterns to edit.', '#roomScore', 'score'],
       ['One score plays one instrument. For several, stack scores on different tracks.', '#arr']]],
     ['Mixing', 'Each track has a strip, and changes are heard at once while it plays.', [
       ['Quick setting is a starting point: Clear speech, Under speech, Far away, Heavy.', '.desk', 'mix'],
@@ -1461,15 +1461,15 @@
       ['Tone shapes the frequencies. Low cut removes rumble, which almost all dialogue needs.', '.desk', 'mix'],
       ['Even out holds down anything louder than Above, then Make up lifts the result, so quiet words and loud ones sit closer together.', '.desk', 'mix'],
       ['Duck drops a track whenever a Dialogue track is speaking. Room sends some of it to the shared room.', '.desk', 'mix'],
-      ['Open Effects for + Effect, which adds an echo, chorus, drive, gate and more to a track, in any order. Formula is an effect you write yourself, as a sum.', '.addfx', 'mix'],
-      ['Speakers switches the whole mix between stereo and 5.1 surround. In surround, each strip gets a small map of the cinema: drag the dot to place the track, and Centre to send it to the speaker behind the screen.', '#speakers', 'mix'],
+      ['Open Effects for + Effect, which adds an echo, chorus, drive, gate, and more to a track, in any order. Formula is an effect you write yourself, as a sum.', '.addfx', 'mix'],
+      ['Speakers switches the whole mix between stereo and 5.1 surround. In surround, each strip gets a small map of the cinema: drag the dot to place the track, and Center to send it to the speaker behind the screen.', '#speakers', 'mix'],
       ['Listen on appears in surround. Headphones places the speakers around your head, so you can judge what is behind you without owning any.', '#speakers', 'mix'],
       ['The role on each strip decides what counts as dialogue and which stem it exports to.', '.desk', 'mix']]],
-    ['A light show for your music', 'The Lights room turns sound into patterns for LED panels, another screen or a video.', [
-      ['Looks: a look is one or more patterns stacked up, sharing a colour scheme. Click one on the left, or press 1 to 9.', '#roomLights', 'lights'],
+    ['A light show for your music', 'The Lights room turns sound into patterns for LED panels, another screen, or a video.', [
+      ['Looks: a look is one or more patterns stacked up, sharing a color scheme. Click one on the left, or press 1 to 9.', '#roomLights', 'lights'],
       ['Press the ♪ beside any slider and part of the music will move it: the bass, the claps, the beat. The small mark shows where it is right now.', '#roomLights', 'lights'],
-      ['To invent a pattern, use + Add pattern, then Pattern maker. Cross two shapes, bend them, and choose which notes light which places. Turn into a formula shows the maths, and lets you change that instead.', '#roomLights', 'lights'],
-      ['Theme: say which looks suit quiet, steady and big parts. It listens and chooses, so the same theme works with any song. Grow a new theme invents all its looks for you.', '#roomLights', 'lights'],
+      ['To invent a pattern, use + Add pattern, then Pattern maker. Cross two shapes, bend them, and choose which notes light which places. Turn into a formula shows the math, and lets you change that instead.', '#roomLights', 'lights'],
+      ['Theme: say which looks suit quiet, steady, and big parts. It listens and chooses, so the same theme works with any song. Grow a new theme invents all its looks for you.', '#roomLights', 'lights'],
       ['Show: place looks along one song by hand, or press number keys while it plays. Every change lands on a beat.', '#roomLights', 'lights'],
       ['Listening to: your project, another music file, the microphone, or whatever this computer is playing.', '#roomLights', 'lights'],
       ['Connect: tell it the size of your lights, then use USB, Wi-Fi, this screen, another screen, or save a video. Set the power limit no higher than your power supply.', '#roomLights', 'lights'],
@@ -1477,15 +1477,15 @@
     ['Exporting the finished mix', 'Everything on the timeline, as files.', [
       ['File chooses WAV, which keeps everything, FLAC, which also keeps everything but takes less room, or MP3, which is small enough to send to a friend. Which part exports only the stretch marked by Loop.', '#roomDeliver', 'deliver'],
       ['Choose the loudness for where it is going. Leave it as mixed for cinema.', '#target', 'deliver'],
-      ['Tick the stems box for dialogue, music, effects and ambience as separate files. They add up to the full mix.', '#wantStems', 'deliver'],
+      ['Tick the stems box for dialogue, music, effects, and ambience as separate files. They add up to the full mix.', '#wantStems', 'deliver'],
       ['Measure only shows how loud the mix is without writing anything.', '#exportFilm', 'deliver'],
       ['The file starts at 0:00 on the timeline. Line it up with the start of the picture in your video editor.', '#exportFilm', 'deliver'],
-      ['For cinema choose 5.1 surround under Speakers. The channels run left, right, centre, sub, left behind, right behind. You can have a stereo version written at the same time.', '#outFormat', 'deliver'],
+      ['For cinema choose 5.1 surround under Speakers. The channels run left, right, center, sub, left behind, right behind. You can have a stereo version written at the same time.', '#outFormat', 'deliver'],
       ['Phantascope cannot load VST or AU plugins, because a browser is not allowed to. To use one, export with stems, treat the file in the program that has the plugin, and bring it back with + Audio at 0:00.', '#wantStems', 'deliver']]],
     ['The Sound lab in one minute', 'The lab makes sound out of mathematics and hides pictures inside it. You build a sound from layers, optionally embed pictures that only show up in a spectrogram, and place sounds on the timeline. Nothing is generated for you: every sound comes from settings you can see and change.', [
       ['The big picture in the middle is a spectrogram of your sound: time runs left to right, pitch runs bottom to top, and brightness is loudness.', '.film'],
       ['Every change re-renders the sound by itself within a second or two. There is no render button.', '#status'],
-      ['The small dagger beside a name opens a note on the maths behind that part.', '#layers button.dagger']]],
+      ['The small dagger beside a name opens a note on the math behind that part.', '#layers button.dagger']]],
     ['Your first sound', 'Start from something that already works and change it.', [
       ['Examples opens finished pieces to play and take apart, each about a different part of the app.', '#examplesBtn'],
       ['Pick a starting point from Scenes.', '#scene'],
@@ -1496,9 +1496,9 @@
       ['Ctrl+Z undoes almost anything.', '#undoAll']]],
     ['Layers', 'A layer is one sound source. A sound is all of its layers mixed together.', [
       ['Click a chip to add a layer. Hover over a chip to read what it does.', '#add'],
-      ['Each card has Mute, Solo (hear only this one), Reroll and a cross to remove it.', '#layers .strip .tools'],
+      ['Each card has Mute, Solo (hear only this one), Reroll, and a cross to remove it.', '#layers .strip .tools'],
       ['Level sets how loud the layer is. Fade in and Fade out are shares of the sound\'s length.', '#layers .strip'],
-      ['Clip, Reverse and Stretch use your own audio: load a file, record from the microphone, or capture the current mix and feed it back in.', '#add'],
+      ['Clip, Reverse, and Stretch use your own audio: load a file, record from the microphone, or capture the current mix and feed it back in.', '#add'],
       ['Length sets how long the sound is, up to 300 seconds. Longer sounds take longer to render.', '#dur']]],
     ['Hiding pictures', 'A picture is turned into sound so that it appears when the sound is viewed as a spectrogram.', [
       ['Click a sample picture to add it, or use Add pictures for your own files. Bold, high-contrast pictures work best.', '#samples'],
@@ -1519,7 +1519,7 @@
       ['Click the lane to add a point, drag to move it, double-click a point to delete it.', '.ctl .auto'],
       ['Or choose a ready-made curve: a rise, a swell, a drunk walk, or the outline of the selected picture. The list is at the right of the lane.', '.ctl .auto'],
       ['Remove curve turns it back into a plain slider.', '.ctl .auto']]],
-    ['Shaping the spectrum', 'An equaliser that works directly on the Fourier transform of the finished sound.', [
+    ['Shaping the spectrum', 'An equalizer that works directly on the Fourier transform of the finished sound.', [
       ['Open it with Shape spectrum. The filled shape is the average spectrum of your sound.', '#shapeBtn'],
       ['Click to add a bell. Drag up to boost, down to cut, sideways to move in pitch. Scroll over a point to widen or narrow it. Double-click removes it.', '#shapeBox'],
       ['Shift moves every frequency by the same number of hertz, which turns tuneful sounds metallic.', '#shapeCtl']]],
@@ -1527,27 +1527,27 @@
       ['Scroll over the picture to zoom in time. Hold Shift and scroll to zoom in pitch. Show whole sound zooms back out.', '.film'],
       ['This button cycles a log pitch axis, a linear one, and the waveform.', '#view'],
       ['The scope shows the sound while it plays, four ways. When nothing is playing it watches you.', '#scopeModes']]],
-    ['Room, output and wear', 'What happens to the whole sound after the layers are mixed.', [
+    ['Room, output, and wear', 'What happens to the whole sound after the layers are mixed.', [
       ['Room adds reverberation: Amount, how long it rings, how big it is.', '#space'],
-      ['Output: Drive adds grit, Width widens or narrows the stereo, and the fades apply to the whole sound. Keep fixed loudness stops sounds being levelled individually.', '#master'],
-      ['Tape wear makes it sound old: drifting pitch, dull top, dropouts and hiss.', '#wear']]],
+      ['Output: Drive adds grit, Width widens or narrows the stereo, and the fades apply to the whole sound. Keep fixed loudness stops sounds being leveled individually.', '#master'],
+      ['Tape wear makes it sound old: drifting pitch, dull top, dropouts, and hiss.', '#wear']]],
     ['Revealing a hidden picture', 'The other half of the trick: showing what is hidden in a sound file.', [
       ['Reveal a file opens any audio file, or drop one anywhere on the page. Reveal this mix does it for what you are working on.', '#revealFile'],
-      ['Press Play and the picture develops from left to right. Fit to picture, the zoom buttons, Black point and Contrast help with faint ones.', '#revealMix'],
+      ['Press Play and the picture develops from left to right. Fit to picture, the zoom buttons, Black point, and Contrast help with faint ones.', '#revealMix'],
       ['Play it backwards turns the file around, to hear anything recorded in reverse.', '#revealMix']]],
     ['Saving', 'Your project is kept in this browser between visits, but a file is the safe copy.', [
       ['Save project writes everything into one file: recordings, music, and the video unless you untick it under Picture. A dot on the button means there are changes you have not saved.', '#saveFilm'],
       ['Open reads a project back in. It also opens films and sounds from earlier versions.', '#openPatch'],
       ['The menu holds New project and Earlier versions. A copy of your work is kept every few minutes, up to twelve, and opening an old one never loses the current one.', '#more'],
-      ['The menu also has Looks, which change the colours.', '#more'],
-      ['Save sound, Export sound and Export stems in the Sound lab work on the one sound you have open.', '#wav', 'lab']]],
+      ['The menu also has Looks, which change the colors.', '#more'],
+      ['Save sound, Export sound, and Export stems in the Sound lab work on the one sound you have open.', '#wav', 'lab']]],
     ['Keys', '', [
-      ['Ctrl+S: save the project.', null], ['Space: play and stop. In the Sound lab it plays the sound, in Score the score, and elsewhere the whole timeline.', null], ['Ctrl+Z: undo. Ctrl+Shift+Z: redo. In the Sound lab this covers the open sound, and elsewhere the timeline, score and mix.', null], ['In Arrange and Mix: S splits, D duplicates, Delete deletes, M drops a marker, L loops, Home goes to the start, the arrow keys move one frame, or one second with Shift. Ctrl+A, C, X and V work on blocks, and Alt with up or down moves the track.', null], ['In Score: arrow keys move the picked notes, and Shift with up or down moves them an octave. Ctrl+A picks them all, Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes.', null],
+      ['Ctrl+S: save the project.', null], ['Space: play and stop. In the Sound lab it plays the sound, in Score the score, and elsewhere the whole timeline.', null], ['Ctrl+Z: undo. Ctrl+Shift+Z: redo. In the Sound lab this covers the open sound, and elsewhere the timeline, score, and mix.', null], ['In Arrange and Mix: S splits, D duplicates, Delete deletes, M drops a marker, L loops, Home goes to the start, the arrow keys move one frame, or one second with Shift. Ctrl+A, C, X, and V work on blocks, and Alt with up or down moves the track.', null], ['In Score: arrow keys move the picked notes, and Shift with up or down moves them an octave. Ctrl+A picks them all, Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes.', null],
       ['Scroll: zoom in time. Shift and scroll: zoom in pitch.', null], ['Shift while painting: a level line.', null],
       ['Alt while dragging: no snapping. Ctrl and scroll on the timeline: zoom.', null], ['Double-click a slider: back to its default.', null], ['?: open this guide. Escape: close it.', null]]],
     ['If something seems wrong', '', [
       ['A track is silent: check Mute, and whether another track has Solo on. Export lists anything that will be left out.', '#heads'],
-      ['A layer is silent: Clip, Reverse and Stretch need audio loaded. The card says so when it is missing.', null],
+      ['A layer is silent: Clip, Reverse, and Stretch need audio loaded. The card says so when it is missing.', null],
       ['The picture is faint: raise Glow, lower the levels of the layers, add some Carve, or move the picture to a band with less going on.', '#sigil'],
       ['The status line warns about clipping: lower some layer levels, or set Loudness back to match peak.', '#status'],
       ['Rendering is slow: long sounds take longer. Shorten Length while you design, then lengthen it.', '#dur'],
@@ -1564,7 +1564,7 @@
     ['#filmBar', 'Arrange: the timeline', 'This is the timeline. Every sound on it is a block on a track, and sounds you have not placed wait above it.', 'arrange'],
     ['#roomArrange', 'Arrange: picture and repairs', 'Load the video on the left. Click a block on the timeline and its settings appear in the middle.', 'arrange'],
     ['#roomMix', 'Mix', 'One strip per track. Turn it while everything plays and you hear it at once.', 'mix'],
-    ['#roomLights', 'Lights', 'Design light shows that dance to your music, for LED panels, another screen or a video. Themes work with any song.', 'lights'],
+    ['#roomLights', 'Lights', 'Design light shows that dance to your music, for LED panels, another screen, or a video. Themes work with any song.', 'lights'],
     ['#roomDeliver', 'Export', 'Choose where it is going, and export it at the right loudness.', 'deliver'],
     ['#helpBtn', 'This guide', 'Everything is written up here by task, each step with a Show me link. You can reopen it any time with the ? key.']
   ];
@@ -1799,7 +1799,7 @@
   function sayHello() {
     const met = () => { hello.hidden = true; prefs.met = true; keepPrefs(); }, way = (name, about, go) => h('button', { onclick: () => { met(); go(); } }, h('strong', {}, name), h('span', {}, about));
     hello.append(h('button', { class: 'mini', 'aria-label': 'Close', onclick: met }, '✕'), h('h4', {}, 'What would you like to make?'),
-      way('A sound', 'Build one from maths, and hide a picture in it', () => { status('This one is yours to change. Press Space to hear it.'); }),
+      way('A sound', 'Build one from math, and hide a picture in it', () => { status('This one is yours to change. Press Space to hear it.'); }),
       way('Some music', 'Click notes in, or play them on your keyboard', () => $('#shelfScore').click()),
       way('A light show', 'Patterns that dance to any song', () => setRoom('lights')),
       way('Show me an example first', 'Finished pieces to play and take apart', showExamples),
@@ -1881,7 +1881,7 @@
       const top = await f.slice(0, 8).text(); if (top === 'PHANTAS1') return await openProject(f); if (top.startsWith('MThd')) return await suite.openMidi(f);
       const j = JSON.parse(await f.text());
       if (!j.patch) throw 0; j.patch.filmStart = patch.filmStart; if (room !== 'lab') setRoom('lab'); loadBundle(j, adopt);
-    } catch (e) { status('That file is not a Phantascope project, a sound or a MIDI file.'); }
+    } catch (e) { status('That file is not a Phantascope project, a sound, or a MIDI file.'); }
   };
   const rf = $('#revealInput');
   $('#revealFile').onclick = () => rf.click();

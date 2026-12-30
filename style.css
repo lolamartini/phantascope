@@ -1,4 +1,4 @@
-/* Phantascope: a séance parlour. Velvet surfaces, candlelight for what is chosen, a pale apparition for what is sounding.
+/* Phantascope: a séance parlor. Velvet surfaces, candlelight for what is chosen, a pale apparition for what is sounding.
    Everything you touch is soft and round; everything you read sound from is a dark, still pool ("well"). */
 @font-face { font-family: Nunito; src: url(fonts/nunito.woff2) format("woff2"); font-weight: 200 1000; font-display: block; }
 @font-face { font-family: "Young Serif"; src: url(fonts/young-serif.woff2) format("woff2"); font-weight: 400; font-display: block; }
@@ -64,7 +64,7 @@ input[type=checkbox]:checked { background: var(--glow); } input[type=checkbox]:c
 .row { display: flex; gap: 8px; align-items: center; margin: 10px 0; color: var(--dim); flex-wrap: wrap; }
 .row :is(button:not(.primary, .on), select, input) { color: var(--ink); }
 
-/* sliders: a groove that fills with colour */
+/* sliders: a groove that fills with color */
 .ctl { display: grid; grid-template-columns: 82px minmax(0, 1fr) 62px 22px; gap: 8px; align-items: center; min-height: 28px; }
 .ctl .n { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ctl[title]:not([title=""]) .n { cursor: help; }
@@ -85,7 +85,7 @@ input[type=range]:is(:hover, :active)::-webkit-slider-thumb { transform: scale(1
 /* top */
 .top { display: flex; align-items: center; gap: 12px 26px; flex-wrap: wrap; margin-bottom: 14px; }
 .top h1 { display: flex; align-items: center; gap: 10px; line-height: 0; }
-/* the disc wears Dusk, the logo's own colours, and a matching set in each of the other looks */
+/* the disc wears Dusk, the logo's own colors, and a matching set in each of the other looks */
 #mark { width: 44px; height: 44px; --sky: #ffe9c9; --near: #ff8f6b; --deep: #8f7bff; } #mark .sky { fill: var(--sky); } #mark .near { fill: var(--near); } #mark .deep { fill: var(--deep); } #wordmark { fill: var(--ink); }
 [data-look=fog] #mark { --sky: #2b1d4a; --near: #e8663f; --deep: #7a63f0; } [data-look=tide] #mark { --sky: #ffedd0; --near: #40bfb2; --deep: #6078ea; } [data-look=moss] #mark { --sky: #fff4d6; --near: #f6b042; --deep: #3f9f86; } [data-look=xray] #mark { --sky: #d9eaea; --near: #e8d44d; --deep: #5a8c96; }
 #mark :is(.near, .deep) { animation: roll 5s linear infinite paused; } #mark .deep { animation-duration: 8s; } #mark.spin :is(.near, .deep) { animation-play-state: running; }

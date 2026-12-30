@@ -72,7 +72,7 @@ go(
     });
     await p.selectOption('[aria-label="Transform notes"]', 'Tidy the timing');
     ok(
-      'timing can be tidied afterwards',
+      'timing can be tidied afterward',
       (await bass()).every(n => Math.abs(n.t * 4 - Math.round(n.t * 4)) < 1e-6),
     );
     await quiet();

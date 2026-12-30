@@ -1,4 +1,4 @@
-// The rooms around the Sound lab: Arrange, Score, Mix and Export. app.js owns the timeline and hands its tools in as A.
+// The rooms around the Sound lab: Arrange, Score, Mix, and Export. app.js owns the timeline and hands its tools in as A.
 function PHANTASCOPE_SUITE(A) {
   'use strict';
   const { h, $, D, MX, SR, ctl, status, tcf, parseTC, noteMark, audio, clone, C } = A;
@@ -34,11 +34,11 @@ function PHANTASCOPE_SUITE(A) {
     let t = at == null ? A.pos : at, n = 0, last = null;
     for (const f of files) {
       status(`Reading ${f.name}…`, true);
-      try { const a = await A.decode(f, 14400); last = place({ L: a.L, R: a.R }, f.name.replace(/\.\w+$/, ''), t); t += a.L.length / SR; n++; } catch (e) { console.warn(e); status(`Could not read ${f.name}. Try WAV, MP3, FLAC or OGG.`); }
+      try { const a = await A.decode(f, 14400); last = place({ L: a.L, R: a.R }, f.name.replace(/\.\w+$/, ''), t); t += a.L.length / SR; n++; } catch (e) { console.warn(e); status(`Could not read ${f.name}. Try WAV, MP3, FLAC, or OGG.`); }
     }
     if (last) { A.choose(last.id); A.save(); A.refilm(); status(n === 1 ? last.name + ' is on the timeline' : n + ' files laid end to end'); }
   }
-  // treatments work on the visible part plus two seconds either side, so an edge can still be pulled out afterwards
+  // treatments work on the visible part plus two seconds either side, so an edge can still be pulled out afterward
   async function treat(op, v, label) {
     const r = cur(), i = A.selI(); if (!r || r.kind !== 'audio' || A.exporting) return; const e = A.aud(r); if (!e) return; status(label + '…', true);
     try {
@@ -161,7 +161,7 @@ function PHANTASCOPE_SUITE(A) {
     if (!insBox) return; insBox.textContent = ''; const r = cur(), i = A.selI(), ch = () => { A.save(); A.refilmSoon(); };
     insBox.append(h('div', { class: 'colhead' }, r ? A.nameBox : head('Selected block'), r ? h('span', { class: 'dim' }, `${A.KIND(r)} on ${A.film.tracks[r.track].name}`) : null));
     if (!r) return insBox.append(h('p', { class: 'empty' }, 'Click a block on the timeline to see what you can do with it. Drag its edges to trim, and the small dots in its top corners to fade.'));
-    if (A.sel.size > 1) insBox.append(h('p', { class: 'dim' }, `${A.sel.size} blocks are selected. Moving, muting and deleting apply to all of them; the settings here apply to the last one.`));
+    if (A.sel.size > 1) insBox.append(h('p', { class: 'dim' }, `${A.sel.size} blocks are selected. Moving, muting, and deleting apply to all of them; the settings here apply to the last one.`));
     const st = h('input', { type: 'text', value: A.clockAt(A.rStart(i)), 'aria-label': 'Starts at' }); st.onchange = () => { const p = st.value.trim().split(':').map(Number), fr = p.length === 4 ? p.pop() / A.film.fps : 0; if (p.some(isNaN) || isNaN(fr)) { st.value = A.clockAt(A.rStart(i)); return; } A.setStart(i, p.reduce((a, b) => a * 60 + b, 0) + fr); A.save(); A.buildFilm(); A.refilm(); };
     const L = A.rLen(i), fade = (k, label) => ctl({ k, label, min: 0, max: Math.max(0.1, Math.min(30, L)), def: 0, unit: 's' }, r, () => { const o = k === 'fi' ? 'fo' : 'fi'; r[k] = Math.min(r[k], L - r[o]); ch(); A.viewArr(); });
     insBox.append(h('div', { class: 'row' }, h('label', {}, 'Starts at ', st), h('span', { class: 'dim' }, `${L.toFixed(2)} s long`)), h('div', { class: 'ctls' }, A.levelBox, fade('fi', 'Fade in'), fade('fo', 'Fade out')));
@@ -175,11 +175,11 @@ function PHANTASCOPE_SUITE(A) {
         T(() => 'Pitch moved', v('pitch', { label: 'Pitch', min: -24, max: 24, def: -5, step: 1, unit: 'st', tip: 'Higher or lower at the same length, in semitones' }), 'Shift', 'pitch'),
         (() => { const e = h('input', { type: 'checkbox', id: 'natural' }); e.checked = tool.natural; e.onchange = () => { tool.natural = e.checked; }; return h('label', { class: 'check', title: 'The size of the throat stays the same, so a raised voice does not turn into a chipmunk' }, e, ' Keep a voice natural when shifting its pitch'); })(),
         T(() => 'Speed changed', v('speed', { label: 'Speed', min: 0.25, max: 4, def: 0.8, log: 1, unit: '×', tip: 'Like tape: slower is also lower' }), 'Apply', 'speed'),
-        h('div', { class: 'row wrap' }, btn('Reverse', () => treat('reverse', 0, 'Reversed'), '', 'mini'), btn('Normalise', () => treat('normalise', 0, 'Normalised'), 'Bring the loudest moment up to −1 dB', 'mini'), btn('Hum 50 Hz', () => treat('hum', 50, 'Hum removed'), 'Mains hum in Europe, Africa and most of Asia', 'mini'), btn('Hum 60 Hz', () => treat('hum', 60, 'Hum removed'), 'Mains hum in the Americas', 'mini')),
+        h('div', { class: 'row wrap' }, btn('Reverse', () => treat('reverse', 0, 'Reversed'), '', 'mini'), btn('Normalize', () => treat('normalise', 0, 'Normalized'), 'Bring the loudest moment up to −1 dB', 'mini'), btn('Hum 50 Hz', () => treat('hum', 50, 'Hum removed'), 'Mains hum in Europe, Africa, and most of Asia', 'mini'), btn('Hum 60 Hz', () => treat('hum', 60, 'Hum removed'), 'Mains hum in the Americas', 'mini')),
         h('h3', { class: 'sub' }, 'Put it somewhere'), h('div', { class: 'row wrap' }, btn('Down a phone', () => treat('phone', 0, 'Phone'), '', 'mini'), btn('Through a wall', () => treat('wall', 0, 'Wall'), '', 'mini'), btn('On an old radio', () => treat('radio', 0, 'Radio'), '', 'mini')),
         r.done ? h('p', { class: 'dim' }, 'Done so far: ' + r.done.join(', ') + '.') : '',
         h('div', { class: 'row wrap' }, r.orig ? btn('Back to the original', restore, 'Undo every treatment on this clip') : null, btn('Turn into notes', toNotes, 'Listen for the notes in this clip and write them down as a score, for any instrument to play'), btn('Take to the Sound lab', toLab, 'Use this clip as a layer: hide pictures in it, stretch it, bury it in a room')));
-    } else insBox.append(h('div', { class: 'row wrap' }, btn(r.kind === 'score' ? 'Open the piano roll' : 'Open in the Sound lab', () => A.setRoom(r.kind === 'score' ? 'score' : 'lab'), '', 'primary'), btn('Print to a clip', print, 'Make a plain recording of this, which can then be repaired, stretched or reversed')));
+    } else insBox.append(h('div', { class: 'row wrap' }, btn(r.kind === 'score' ? 'Open the piano roll' : 'Open in the Sound lab', () => A.setRoom(r.kind === 'score' ? 'score' : 'lab'), '', 'primary'), btn('Print to a clip', print, 'Make a plain recording of this, which can then be repaired, stretched, or reversed')));
   }
 
   // ================= Score =================
@@ -271,7 +271,7 @@ function PHANTASCOPE_SUITE(A) {
   const rowH = s => s.inst === 'Drum kit' ? 30 : 14;
   function buildScore() {
     const box = $('#roomScore'), top = wrap ? wrap.scrollTop : -1, left = wrap ? wrap.scrollLeft : 0, was = box.dataset.sid; const c = cur(); if (c && c.kind === 'score' && c.id !== sid) { sid = c.id; picked.clear(); if (part) stopPart(); } if (!scoreR()) { const f = A.film.reels.find(r => r.kind === 'score'); sid = f ? f.id : null; }
-    box.textContent = ''; roll = wrap = null; const r = scoreR(); if (!r) { box.append(h('div', { class: 'card blank' }, head('Score'), h('p', { class: 'empty' }, 'Write music on a piano roll, with ten instruments, played with your mouse, your computer keys or a MIDI keyboard, and a few mathematical ways to vary what you write.'), h('div', { class: 'row' }, btn('+ New score', newScore, '', 'primary'), btn('Open a MIDI file', pickMidi)))); return; }
+    box.textContent = ''; roll = wrap = null; const r = scoreR(); if (!r) { box.append(h('div', { class: 'card blank' }, head('Score'), h('p', { class: 'empty' }, 'Write music on a piano roll, with ten instruments, played with your mouse, your computer keys, or a MIDI keyboard, and a few mathematical ways to vary what you write.'), h('div', { class: 'row' }, btn('+ New score', newScore, '', 'primary'), btn('Open a MIDI file', pickMidi)))); return; }
     const s = r.score, num = (k, a, b, w) => { const e = h('input', { type: 'number', min: a, max: b, value: s[k], 'aria-label': k, style: `width:${w}px` }); e.onchange = () => { const was = s[k]; s[k] = Math.max(a, Math.min(b, Math.round(+e.value) || a)); e.value = s[k]; if (k === 'bpm') { if (s.bpm !== was) retempo(r, was, s.bpm); return; } if (k !== 'bpm') s.notes = s.notes.filter(n => n.t < s.bars * s.beats); changed(true); }; return e; };
     const pick = (opts, v, fn, label) => { const e = h('select', { 'aria-label': label }, ...opts.map(o => h('option', { value: o[0] }, o[1]))); e.value = v; e.onchange = () => fn(e.value); return e; };
     const sk = pick([['', 'Transform…'], ...Object.keys(TRANSFORM).map(k => [k, k])], '', v => { if (v) transform(v); }, 'Transform notes'); sk.title = 'Works on the picked notes, or on all of them if none are picked';
@@ -338,7 +338,7 @@ function PHANTASCOPE_SUITE(A) {
     'Repeat to the end': (s, N, a, b) => { const o = [...N], T = s.bars * s.beats, L = Math.max(gridOf(s), Math.ceil((b - a) / s.beats - 1e-6) * s.beats); for (let t = L; a + t < T; t += L) for (const n of N) if (n.t + t < T) o.push(Object.assign({}, n, { t: n.t + t })); return o; },
     'Play it backwards': (s, N, a, b) => N.map(n => Object.assign({}, n, { t: a + b - n.t - n.d })), 'Turn it upside down': (s, N) => { const c = N[0].p; return N.map(n => Object.assign({}, n, { p: fit(s, 2 * c - n.p) })); },
     'Twice as slow': (s, N, a) => N.map(n => Object.assign({}, n, { t: a + (n.t - a) * 2, d: n.d * 2 })), 'Twice as fast': (s, N, a) => N.map(n => Object.assign({}, n, { t: a + (n.t - a) / 2, d: n.d / 2 })),
-    'Answer as a canon': (s, N) => [...N, ...N.map(n => Object.assign({}, n, { t: n.t + s.beats, p: step(s, n.p, 4), v: n.v * 0.75 }))], 'Harmonise in the key': (s, N) => N.flatMap(n => [n, Object.assign({}, n, { p: step(s, n.p, 2), v: n.v * 0.8 }), Object.assign({}, n, { p: step(s, n.p, 4), v: n.v * 0.8 })]),
+    'Answer as a canon': (s, N) => [...N, ...N.map(n => Object.assign({}, n, { t: n.t + s.beats, p: step(s, n.p, 4), v: n.v * 0.75 }))], 'Harmonize in the key': (s, N) => N.flatMap(n => [n, Object.assign({}, n, { p: step(s, n.p, 2), v: n.v * 0.8 }), Object.assign({}, n, { p: step(s, n.p, 4), v: n.v * 0.8 })]),
     'Up an octave': (s, N) => N.map(n => Object.assign({}, n, { p: n.p + 12 })), 'Down an octave': (s, N) => N.map(n => Object.assign({}, n, { p: n.p - 12 })),
     'New: chaotic melody': s => { const o = []; let x = 0.2 + Math.random() * 0.6; const gd = gridOf(s), T = s.bars * s.beats; for (let t = 0; t < T - 1e-6; t += gd) { x = 3.86 * x * (1 - x); if (x > 0.18) o.push({ t, d: gd * 0.95, p: step(s, 60 + (s.root % 12) - 12, Math.round(x * 13)), v: 0.4 + 0.5 * x }); } return o; },
     'New: drunk walk': s => { const o = [], gd = gridOf(s), T = s.bars * s.beats; let k = 0; for (let t = 0; t < T - 1e-6; t += gd) { k = Math.max(-6, Math.min(9, k + [-2, -1, -1, 0, 1, 1, 2][(Math.random() * 7) | 0])); o.push({ t, d: gd * 0.95, p: step(s, 48 + (s.root % 12), k), v: 0.5 + Math.random() * 0.3 }); } return o; },
@@ -403,7 +403,7 @@ function PHANTASCOPE_SUITE(A) {
   async function midiToggle() {
     if (midi.on) { midi.on = false; if (take) endTake(); allOff(); for (const i of inputs()) i.onmidimessage = null; return buildScore(); }
     midi.on = true; midi.why = ''; buildScore();
-    if (!navigator.requestMIDIAccess) midi.why = 'This browser cannot listen to MIDI keyboards. Chrome, Edge and Firefox can.';
+    if (!navigator.requestMIDIAccess) midi.why = 'This browser cannot listen to MIDI keyboards. Chrome, Edge, and Firefox can.';
     else if (!midi.access) try { midi.access = await navigator.requestMIDIAccess(); midi.access.onstatechange = listen; } catch (e) { midi.why = 'MIDI keyboards are blocked in this browser. To use one, allow it beside the address bar, then press Play live twice.'; }
     listen(); ready().catch(e => status('The instrument could not be loaded: ' + e.message));
   }
@@ -524,7 +524,7 @@ function PHANTASCOPE_SUITE(A) {
   }
 
   // ================= Deliver =================
-  const TARGET = { 'Leave the loudness as mixed': [null, -1, 'Nothing is turned up or down, only peaks are caught. Use this for cinema, where the mix is judged by ear in a calibrated room.'], 'Web and video sites (−14 LUFS)': [-14, -1, 'About the level the large video and music sites play back at.'], 'Podcast (−16 LUFS)': [-16, -1, 'Loud enough for headphones outdoors.'], 'European TV, EBU R 128 (−23 LUFS)': [-23, -1, 'The broadcast standard in Europe, measured over the whole programme.'], 'US TV, ATSC A/85 (−24 LKFS)': [-24, -2, 'The broadcast standard in the United States.'], 'Streaming film (−27 LUFS)': [-27, -2, 'Large streaming services ask for −27 measured on the dialogue alone. This measures the whole mix, so check their specification before you send it.'] };
+  const TARGET = { 'Leave the loudness as mixed': [null, -1, 'Nothing is turned up or down, only peaks are caught. Use this for cinema, where the mix is judged by ear in a calibrated room.'], 'Web and video sites (−14 LUFS)': [-14, -1, 'About the level the large video and music sites play back at.'], 'Podcast (−16 LUFS)': [-16, -1, 'Loud enough for headphones outdoors.'], 'European TV, EBU R 128 (−23 LUFS)': [-23, -1, 'The broadcast standard in Europe, measured over the whole program.'], 'US TV, ATSC A/85 (−24 LKFS)': [-24, -2, 'The broadcast standard in the United States.'], 'Streaming film (−27 LUFS)': [-27, -2, 'Large streaming services ask for −27 measured on the dialogue alone. This measures the whole mix, so check their specification before you send it.'] };
   let job = null, report = null, outBox = null;
   function checks() {
     const f = A.film, o = [], on = A.onFilm(), solo = f.tracks.filter(t => t.solo).map(t => t.name), mute = f.tracks.filter((t, k) => t.mute && on.some(i => f.reels[i].track === k)).map(t => t.name); if (!on.length) o.push('There is nothing on the timeline yet.');
@@ -540,9 +540,9 @@ function PHANTASCOPE_SUITE(A) {
     const st = h('input', { type: 'checkbox', id: 'wantStems' }); st.checked = O.stems; st.onchange = () => { O.stems = st.checked; A.save(); }; const ti = h('input', { type: 'text', value: O.title, 'aria-label': 'Title', id: 'filmTitle' }); ti.onchange = () => { O.title = ti.value.trim() || 'My mix'; A.save(); };
     const fo = h('input', { type: 'checkbox', id: 'wantFold' }); fo.checked = O.fold !== false; fo.onchange = () => { O.fold = fo.checked; A.save(); }; const [, end] = A.filmSpan(), bad = checks();
     const doIt = [h('div', { class: 'row' }, h('button', { id: 'exportFilm', class: 'primary', onclick: () => run(true) }, 'Export mix'), btn('Measure only', () => run(false), 'Work out how loud the mix is without writing a file'), job ? btn('Cancel', () => { job.stop = true; }) : null), h('p', { class: 'dim' }, `${A.tc(some ? lp.b - lp.a : end)} long, ${O.kind === 'mp3' && !six ? 'stereo MP3 at 256 kbps, made with LAME' : `24-bit ${six ? '5.1' : 'stereo'} ${O.kind === 'flac' ? 'FLAC, made with libFLAC' : 'WAV'}`}. ` + (some ? 'It starts and stops exactly at the ends of the Loop.' : 'The file starts at 0:00 on the timeline, so it lines up with the picture.'))];
-    box.append(h('div', { class: 'card' }, h('div', { class: 'colhead' }, head('Export', 'lufs')), h('div', { class: 'form' }, h('label', {}, 'Title', ti), h('label', {}, 'Loudness', sel), why, h('label', {}, 'Speakers', choice({ stereo: 'Stereo', '5.1': '5.1 surround' }, f.mix.format, v => { f.mix.format = v; A.mixChanged(); buildDeliver(); }, 'outFormat')), h('label', {}, 'Which part', piece), h('label', {}, 'File', kind), h('label', {}, 'Sample rate', rate), h('label', { class: 'check' }, st, ' Also export dialogue, music, effects and ambience on their own'), f.mix.format === '5.1' ? h('label', { class: 'check' }, fo, ' Also export a stereo version of the surround mix') : null),
+    box.append(h('div', { class: 'card' }, h('div', { class: 'colhead' }, head('Export', 'lufs')), h('div', { class: 'form' }, h('label', {}, 'Title', ti), h('label', {}, 'Loudness', sel), why, h('label', {}, 'Speakers', choice({ stereo: 'Stereo', '5.1': '5.1 surround' }, f.mix.format, v => { f.mix.format = v; A.mixChanged(); buildDeliver(); }, 'outFormat')), h('label', {}, 'Which part', piece), h('label', {}, 'File', kind), h('label', {}, 'Sample rate', rate), h('label', { class: 'check' }, st, ' Also export dialogue, music, effects, and ambience on their own'), f.mix.format === '5.1' ? h('label', { class: 'check' }, fo, ' Also export a stereo version of the surround mix') : null),
       ),
-      h('div', { class: 'card' }, h('div', { class: 'colhead' }, head('Before you export')), bad.length ? h('ul', {}, ...bad.map(c => h('li', {}, c))) : h('p', { class: 'dim' }, 'Nothing is muted, soloed or missing.'), ...doIt, h('h3', { class: 'sub' }, 'Paperwork'), h('div', { class: 'row wrap' }, btn('Cue sheet', cueSheet, 'A spreadsheet of every block: track, name, in and out'), btn('Spotting list', spotList, 'A spreadsheet of your markers and notes'))),
+      h('div', { class: 'card' }, h('div', { class: 'colhead' }, head('Before you export')), bad.length ? h('ul', {}, ...bad.map(c => h('li', {}, c))) : h('p', { class: 'dim' }, 'Nothing is muted, soloed, or missing.'), ...doIt, h('h3', { class: 'sub' }, 'Paperwork'), h('div', { class: 'row wrap' }, btn('Cue sheet', cueSheet, 'A spreadsheet of every block: track, name, in, and out'), btn('Spotting list', spotList, 'A spreadsheet of your markers and notes'))),
       outBox = h('div', { class: 'card wide' })); drawReport();
   }
   function drawReport() {
@@ -552,7 +552,7 @@ function PHANTASCOPE_SUITE(A) {
     const c = h('canvas', { width: 1400, height: 170, class: 'loud' }); outBox.append(c); const g = c.getContext('2d'), W = 1400, H = 170, y = d => (0 - d) / 60 * H; g.font = '13px Nunito, sans-serif'; for (const d of [-10, -20, -30, -40, -50]) { g.fillStyle = C.edge; g.fillRect(0, y(d), W, 1); g.fillStyle = C.dim; g.fillText(String(d).replace('-', '−'), 4, y(d) - 3); }
     g.fillStyle = C.l(.55); const n = m.curve.length; for (let x = 0; x < W; x++) { let v = -99; for (let k = Math.floor(x / W * n); k <= Math.min(n - 1, Math.floor((x + 1) / W * n)); k++) v = Math.max(v, m.curve[k]); const t = Math.min(H, Math.max(0, y(v))); g.fillRect(x, t, 1, H - t); } if (isFinite(m.lufs)) { g.fillStyle = C.pencil; g.fillRect(0, y(m.lufs), W, 1.5); }
   }
-  // renders the mixer offline, run in early so that rooms, echoes and levels have settled by the time it counts. o.split gives every role its own channels
+  // renders the mixer offline, run in early so that rooms, echoes, and levels have settled by the time it counts. o.split gives every role its own channels
   async function renderRange(t, sec, o) {
     o = o || {}; if (o.only && A.film.tracks.some(t => t.duck > 0)) o = Object.assign({}, o, { hush: true, mix: Object.assign({}, A.film.mix, { bus: Object.assign({}, A.film.mix.bus, { Dialogue: -120 }) }) });   // speech still pushes the part down, unheard
     const f = A.film, ch = o.ch || (f.mix.format === '5.1' ? 6 : 2), m = o.margin || 0, a = Math.round(t * SR) - m, n = Math.round(sec * SR) + 2 * m, from = Math.max(0, Math.floor((a - MX.settle(f.tracks, f.mix) * SR) / 128) * 128), tot = a + n - from;
@@ -621,7 +621,7 @@ function PHANTASCOPE_SUITE(A) {
         report = r.report; const red = -20 * Math.log10(r.low); report.line = [k !== 1 ? `Turned ${k > 1 ? 'up' : 'down'} ${Math.abs(20 * Math.log10(k)).toFixed(1)} dB to reach the target` : '', red > 0.05 ? `peaks held down by up to ${red.toFixed(1)} dB` : 'no peaks needed holding down'].filter(Boolean).join('; ') + '.'; report.line = report.line[0].toUpperCase() + report.line.slice(1);
       }
       const took = Math.round((performance.now() - T0) / 1000); job = null; status(write ? `Mix exported, ${A.tc(end - start)} long, in ${A.tc(took)}` + (roles.length ? `, with ${roles.length} separate stems` : '') : 'Mix measured');
-    } catch (e) { job = null; if (sinks) for (const x of sinks) x.drop(); status(e.message === 'stopped' ? 'Cancelled' : 'Export failed: ' + e.message); }
+    } catch (e) { job = null; if (sinks) for (const x of sinks) x.drop(); status(e.message === 'stopped' ? 'Canceled' : 'Export failed: ' + e.message); }
     A.exporting = false; if (A.room === 'deliver') buildDeliver();
   }
   const csv = (rows, name) => A.download(new Blob(['\ufeff' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""').replace(/^([=+@-])/, "'$1")}"`).join(',')).join('\r\n')], { type: 'text/csv' }), name) || status(`${name[0].toUpperCase() + name.slice(1, -4)} saved. It opens in any spreadsheet.`);

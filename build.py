@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inline the stylesheet, typefaces and scripts into one portable file: dist/Phantascope.html"""
+"""Inline the stylesheet, typefaces, and scripts into one portable file: dist/Phantascope.html"""
 import base64, datetime, gzip, json, pathlib, re
 root = pathlib.Path(__file__).parent
 html = (root / 'index.html').read_text()
@@ -27,7 +27,7 @@ html = html.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + cs
 html = html.replace('<link rel="stylesheet" href="lights/style.css">', '<style>\n' + (root / 'lights' / 'style.css').read_text() + '</style>')
 for name in ('dsp.js', 'mix.js', 'midi.js', 'suite.js', 'lights/sound.js', 'lights/patterns.js', 'lights/engine.js', 'lights/themes.js', 'lights/room.js', 'vendor/tools.js', 'vendor/lame.js', 'instruments/audio.js', 'examples/audio.js', 'examples.js', 'app.js'):
     html = html.replace(f'<script src="{name}"></script>', '<script>\n' + (root / name).read_text() + '</script>')
-# the licences of the code inside the page travel with it
+# the licenses of the code inside the page travel with it
 notices = [root / 'vendor' / 'README.md', root / 'vendor' / 'lame' / 'NOTICE.txt', root / 'vendor' / 'lame' / 'LGPL-3.txt', root / 'vendor' / 'lame' / 'GPL-3.txt', V / 'rnnoise' / 'COPYING-rnnoise.txt', V / 'rnnoise' / 'LICENSE', V / 'signalsmith-stretch' / 'LICENSE.txt', V / 'basic-pitch' / 'LICENSE', V / 'soundfont2' / 'LICENSE', V / 'libflac' / 'LICENSE', V / 'libflac' / 'COPYING.Xiph']
 html = html.replace('</body>', '<script type="text/plain" id="licences">\n' + '\n\n'.join(f'==== {f.relative_to(root)} ====\n' + f.read_text(errors='replace').replace('</script', '<\\/script') for f in notices) + '\n</script>\n</body>', 1)
 # the desktop shortcut compares this to find the newest copy, and the menu shows it

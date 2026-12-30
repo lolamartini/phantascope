@@ -21,7 +21,7 @@ function PHANTASCOPE_MIX(SR) {
       { k: 'pan', label: 'Pan', min: -1, max: 1, def: 0, tip: 'Left to right' }],
     surround: [
       { k: 'back', label: 'Behind', min: 0, max: 1, def: 0, tip: 'From the front speakers to the ones behind the audience' },
-      { k: 'centre', label: 'Centre', min: 0, max: 1, def: 0, tip: 'How much goes to the speaker behind the screen. Dialogue belongs there' },
+      { k: 'centre', label: 'Center', min: 0, max: 1, def: 0, tip: 'How much goes to the speaker behind the screen. Dialogue belongs there' },
       { k: 'sub', label: 'Sub', min: OFF, max: 6, def: OFF, off: OFF, unit: 'dB', tip: 'Sends the lowest notes to the subwoofer channel' }]
   };
   // ---------- effects a track can carry, in any order ----------
@@ -61,7 +61,7 @@ function PHANTASCOPE_MIX(SR) {
   const mix = () => ({ format: 'stereo', wrap: 0.5, gain: 0, size: 2, damp: 0.5, pre: 20, bus: { Dialogue: 0, Music: 0, Effects: 0, Ambience: 0 } });
   const echoes = tracks => Math.max(0, ...tracks.flatMap(t => (t.fx || []).filter(f => f.on && f.type === 'echo' && f.mix > 0).map(echoTail)));
   const tailOf = (tracks, m) => Math.min(20, Math.max(tracks.some(t => t.send > OFF) ? Math.min(8, m.size) + 0.2 : 0, echoes(tracks)));
-  // how long before a cut a render has to start for rooms, echoes and levels to be exactly where they would have been
+  // how long before a cut a render has to start for rooms, echoes, and levels to be exactly where they would have been
   const settle = (tracks, m) => Math.min(25, Math.max(2, tracks.some(t => t.send > OFF) ? m.size * 1.1 + 0.4 : 0, echoes(tracks) * 1.2));
 
   function impulse(ctx, m) {
@@ -91,7 +91,7 @@ function PHANTASCOPE_MIX(SR) {
     let merged = null; if (opts.split) { merged = ctx.createChannelMerger(opts.split.length * CH); opts.split.forEach((r, i) => { const g = wide(1), s = ctx.createChannelSplitter(CH); s.channelInterpretation = 'discrete'; bus[r].master = g; bus[r].connect(g); g.connect(s); for (let c = 0; c < CH; c++) s.connect(merged, c, i * CH + c); }); }
     const speak = smooth(2.2), k0 = follow(side, 14, speak); k0.curve = byDb(d => Math.max(0, Math.min(1, (d + 45) / 10)));   // 0 when nobody speaks, 1 when somebody does
 
-    // stereo into five speakers and a subwoofer: left, right, centre, sub, left behind, right behind
+    // stereo into five speakers and a subwoofer: left, right, center, sub, left behind, right behind
     function spread(src) {
       const sp = ctx.createChannelSplitter(2), m = ctx.createChannelMerger(6), g = {}; src.connect(sp);
       const via = (k, a, b) => { g[k] = G(0); sp.connect(g[k], a); g[k].connect(m, 0, b); }; via('L', 0, 0); via('R', 1, 1); via('l', 0, 4); via('r', 1, 5); g.C = G(0); sp.connect(g.C, 0); sp.connect(g.C, 1); g.C.connect(m, 0, 2);

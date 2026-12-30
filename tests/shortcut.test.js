@@ -14,5 +14,5 @@ put('Phantascope_8.html', page('202701020000')); put('Phantascope_9.html', page(
 put('Phantascope-for-Windows (2)/Phantascope/Phantascope.html', page('202702020000')); run(); ok('so is one inside an extracted zip', installed() === '202702020000', installed());
 ok('Downloads is left as it was', fs.readdirSync(dl).length === 6 && !fs.existsSync(path.join(app, 'new.html')), fs.readdirSync(dl));
 fs.copyFileSync(path.join(__dirname, '..', 'dist', 'Phantascope.html'), path.join(dl, 'Phantascope_real.html')); fs.writeFileSync(path.join(app, 'Phantascope.html'), 'old'); fs.rmSync(path.join(dl, 'Phantascope-for-Windows (2)'), { recursive: true }); fs.rmSync(path.join(dl, 'Phantascope_8.html')); fs.rmSync(path.join(dl, 'Phantascope_9.html')); run();
-ok('a real build is recognised', fs.readFileSync(path.join(app, 'Phantascope.html')).equals(fs.readFileSync(path.join(__dirname, '..', 'dist', 'Phantascope.html'))));
+ok('a real build is recognized', fs.readFileSync(path.join(app, 'Phantascope.html')).equals(fs.readFileSync(path.join(__dirname, '..', 'dist', 'Phantascope.html'))));
 fs.rmSync(dir, { recursive: true }); process.exitCode = bad ? 1 : 0;

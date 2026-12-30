@@ -277,7 +277,7 @@ function PHANTASCOPE_DSP() {
     }
   }
 
-  // a clip played like tape, forwards or backwards; speed changes pitch as well
+  // a clip played like tape, forward or backwards; speed changes pitch as well
   function tape(p, n, L, R, dir) {
     const src = assets.samples[p.sample]; if (!src) return;
     const len = src[0].length, a = src[0], b = src[1] || src[0], fade = Math.min(400, len / 4), once = p.ends === 'play once', film = p.sync === 'film time' ? FILM * SR * p.speed : 0;
@@ -476,7 +476,7 @@ function PHANTASCOPE_DSP() {
         { k: 'bite', label: 'Bite', min: 0, max: 1, def: 0.25, tip: 'Feedback distortion driven by the orbit' }, WIDTH]
     },
     resonator: {
-      name: 'Resonator', desc: 'Struck and bowed metal, skin and glass', color: '#c9b98a', fn: resonator, params: [
+      name: 'Resonator', desc: 'Struck and bowed metal, skin, and glass', color: '#c9b98a', fn: resonator, params: [
         { k: 'freq', label: 'Pitch', min: 30, max: 2000, def: 82, log: 1, unit: 'Hz' },
         { k: 'material', label: 'Body', opts: Object.keys(MATERIALS), def: 'bar' },
         { k: 'decay', label: 'Ring', min: 0.2, max: 20, def: 4, log: 1, unit: 's' },
@@ -569,7 +569,7 @@ function PHANTASCOPE_DSP() {
         { k: 'gaps', label: 'Silences', min: 0, max: 0.9, def: 0.3 }, WIDTH]
     },
     heart: {
-      name: 'Heartbeat', desc: 'Two low thumps a beat. It can race, slow and falter', color: '#e06c75', fn: heart, params: [
+      name: 'Heartbeat', desc: 'Two low thumps a beat. It can race, slow, and falter', color: '#e06c75', fn: heart, params: [
         { k: 'bpm', label: 'Rate', min: 25, max: 200, def: 58, log: 1, unit: 'bpm' },
         { k: 'pitch', label: 'Pitch', min: 25, max: 120, def: 48, log: 1, unit: 'Hz' },
         { k: 'body', label: 'Body', min: 0.03, max: 0.4, def: 0.11, log: 1, unit: 's' },
@@ -761,7 +761,7 @@ function PHANTASCOPE_DSP() {
       }
     }
   }
-  // painted strokes sung by a throat: each stroke is followed as one moving note, and given a stack of overtones, a wavering breath and a growl
+  // painted strokes sung by a throat: each stroke is followed as one moving note, and given a stack of overtones, a wavering breath, and a growl
   function throat(s, L, R, pt, dur) {
     const n = L.length, W = pt.w, HH = pt.h, D = pt.add, r = rng(31), tracks = [], live = []; let best;
     for (let x = 0; x < W; x++) {
@@ -870,7 +870,7 @@ function PHANTASCOPE_DSP() {
     const o = { key, L, R }; cache.set(l.id, o); return o;
   }
 
-  // tape wear: the sound is read back through a delay whose length wobbles, then dulled, dropped and hissed on
+  // tape wear: the sound is read back through a delay whose length wobbles, then dulled, dropped, and hissed on
   function wear(w, L, R) {
     const n = L.length, r = rng(99), D = 420, p1 = r() * TAU, p2 = r() * TAU, p3 = r() * TAU;
     let wow = 0, fl = 0, a = 1, hp = 0, dropP = 0, hiss = 0, dg = 1, dt = 1, dleft = 0;
@@ -981,7 +981,7 @@ function PHANTASCOPE_DSP() {
   // [pitch, cents out of tune, start, length, loop start, loop end], in samples, along one audio file.
   const INST = {
     'Grand piano': 'A Steinway grand, recorded note by note', Strings: 'Recorded violin and cello sections. Notes that touch are joined in one bow',
-    'Double bass': 'Recorded, plucked with a finger', Harp: 'A recorded concert harp', Glass: 'Recorded wine glasses, rubbed at the rim', 'Low brass': 'Recorded tuba, trombone and horn',
+    'Double bass': 'Recorded, plucked with a finger', Harp: 'A recorded concert harp', Glass: 'Recorded wine glasses, rubbed at the rim', 'Low brass': 'Recorded tuba, trombone, and horn',
     Choir: 'Made from mathematics: open vowels, no words', Theremin: 'Made from mathematics: one voice that slides between notes', 'Synth bass': 'Made from mathematics: round and mostly felt', 'Drum kit': 'Recorded drums, one to a row'
   };
   const RECORDED = { 'Grand piano': 'piano', Strings: 'strings', 'Double bass': 'bass', Harp: 'harp', Glass: 'glass', 'Low brass': 'brass', 'Drum kit': 'drums' };
@@ -1066,7 +1066,7 @@ function PHANTASCOPE_DSP() {
     const n = L.length, N = 10, { len, env } = hold(v, Math.max(0.12, swell), Math.max(0.2, sc.release)), f = midi(v.p), hi = Math.max(0, Math.min(1, (v.p - 52) / 24)), t = sc.tone, mix = (a, b, u) => a + (b - a) * u;
     const S = Array.from({ length: N }, (_, i) => ({ ph: r(), det: Math.pow(2, ((r() - 0.5) * 26) / 1200), vr: 4.7 + r() * 1.3, vp: r() * TAU, vd: 0.004 + r() * 0.005, w: 0, late: r() * 0.05, pan: ((i + 0.5) / N * 2 - 1) * sc.width, br: 0 }));
     const form = [[mix(340, 780, t), 70, 1], [mix(780, 1240, t), 90, 0.7], [mix(2500, 2850, hi), 130, 0.32], [3300, 180, 0.24], [4200, 260, 0.12]].map(([ff, bw, g], k) => { const R0 = Math.exp(-Math.PI * bw * 1.7 / SR), F = k ? ff : Math.max(ff, f * 1.02); return { b1: 2 * R0 * Math.cos(TAU * F / SR), b2: -R0 * R0, g: g * (1 - R0 * R0) * Math.sin(TAU * F / SR) * 0.9, l1: 0, l2: 0, r1: 0, r2: 0 }; });
-    // the mouth favours some notes far more than others; a real choir evens that out, and so does this
+    // the mouth favors some notes far more than others; a real choir evens that out, and so does this
     let pw = 0; for (let k = 1; k < 24 && k * f < 6000; k++) { const w = TAU * k * f / SR; let x = 0, y = 0; for (const F of form) { const a = 1 - F.b1 * Math.cos(w) - F.b2 * Math.cos(2 * w), b = F.b1 * Math.sin(w) + F.b2 * Math.sin(2 * w), d = a * a + b * b; x += F.g * a / d; y -= F.g * b / d; } pw += (x * x + y * y) * Math.pow(k, -1.6) * Math.pow(Math.sin(w / 2) * 12, 2); }
     // measured note by note: without this the low voices nearly vanish beside the high ones
     const LV = [-24, -23, -22, -20, -19, -17, -16, -16, -13, -12, -10, -9, -6, -5, -4, -5, -7, -7], lx = Math.max(0, Math.min(16.999, (v.p - 33) / 3)), lb = LV[lx | 0] + (LV[(lx | 0) + 1] - LV[lx | 0]) * (lx % 1);
