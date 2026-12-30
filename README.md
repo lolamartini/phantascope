@@ -7,9 +7,9 @@
 
 <p align="center">A free sound studio in a single web page.<br>Make sounds from mathematics, hide pictures inside them, write and record music, and mix it all together.</p>
 
-![The Sound lab, showing a keyhole, a moth and a moon hidden in a sound](docs/sound-lab.jpg)
+![The Sound lab, showing stars, a cat on a crescent moon, a sleepy cloud and a shooting star hidden in a sound](docs/sound-lab.jpg)
 
-The keyhole, the moth and the moon in that picture are not decoration. They are the sound: each one is
+The cat, the moon and the stars in that picture are not decoration. They are the sound: each one is
 drawn in time and pitch, and anyone who opens the audio in a spectrogram viewer will find it.
 
 > [!WARNING]
@@ -50,9 +50,11 @@ sounds never leave your computer.
 
 Curious about the maths? Click the small dagger (†) beside a name. Lost? Click **Guide**.
 
-| Writing a canon | Mixing a film |
+| Hiding a whale and friends | Designing a light show |
 |---|---|
-| ![The Score room with a piano part](docs/score.jpg) | ![The Mix room with five tracks](docs/mix.jpg) |
+| ![The Sound lab with a whale, a jellyfish and three fish hidden in a sound](docs/whale.jpg) | ![The Lights room playing a blue pattern in time with a song](docs/lights.jpg) |
+| **Writing a canon** | **Mixing it** |
+| ![The Score room with a piano part](docs/score.jpg) | ![The Mix room with four tracks playing](docs/mix.jpg) |
 
 ## Browsers
 
