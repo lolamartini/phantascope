@@ -1827,7 +1827,7 @@
     if (e.name === 'NotFoundError') return 'Nothing to record from was found. Plug in a microphone or an interface, then try again.';
     if (e.name === 'NotAllowedError' && /system/i.test(e.message)) return 'Your computer is blocking the microphone for this browser. On Windows, open Settings, Privacy & security, Microphone, and let desktop apps use it. Then try again.';
     if (e.name === 'NotAllowedError') return 'This page is not allowed to use the microphone. Allow it beside the address bar, then try again.';
-    if (e.name === 'NotReadableError' || e.name === 'AbortError') return 'That input is there, but it would not start. Close other apps that may be using it, unplug it and plug it back in, or choose another input in Set up input.';
+    if (e.name === 'NotReadableError' || e.name === 'AbortError') return 'The input would not start. Set up input shows what to try.';
     return `The input could not be opened (${e.name}: ${e.message}).`;
   }
   const recorder = s => new MediaRecorder(s, { audioBitsPerSecond: 256000 }), lag = k => (prefs['lag_' + k] || 0) / 1000;
@@ -1856,7 +1856,10 @@
     // the inputs can be listed even when the chosen one will not open, so that another can be chosen. Before permission is given they have no ids, and are left out
     const list = async () => { const L = (await navigator.mediaDevices.enumerateDevices()).filter(x => x.kind === 'audioinput' && x.deviceId); pick.textContent = ''; L.forEach((x, i) => pick.append(h('option', { value: x.deviceId }, x.label || 'Input ' + (i + 1)))); };
     const open = async () => {
-      const me = ++turn; shut(); again.hidden = true; let s; try { s = await openMic(); } catch (e) { if (!live || me !== turn) return; say.textContent = micWhy(e); bar.style.width = 0; again.hidden = false; await list(); if (live && me === turn) { pick.prepend(h('option', { value: '', disabled: true }, pick.length ? 'Choose an input' : 'No inputs to show')); pick.selectedIndex = 0; } return; } if (!live || me !== turn) return s.getTracks().forEach(t => t.stop()); stream = s;
+      const me = ++turn; shut(); again.hidden = true; let s; try { s = await openMic(); } catch (e) { if (!live || me !== turn) return; bar.style.width = 0; again.hidden = false; await list(); if (live && me === turn) {
+        // a page opened from a file is not told which inputs there are until one has started, but the browser's own question has a list
+        const stuck = e.name === 'NotReadableError' || e.name === 'AbortError', other = pick.length ? 'choose another input above' : 'press Try again and choose another microphone in the list inside the browser’s question, before you allow it';
+        say.textContent = stuck ? `The input would not start. First, ${other}. If none of them start, open Settings, Privacy & security, Microphone in Windows, and let desktop apps use it. If only one fails, close other apps that may be using it, then unplug it and plug it back in. (${e.name}: ${e.message})` : micWhy(e); pick.prepend(h('option', { value: '', disabled: true }, pick.length ? 'Choose an input' : 'Choose in the browser’s question')); pick.selectedIndex = 0; } return; } if (!live || me !== turn) return s.getTracks().forEach(t => t.stop()); stream = s;
       await list(); if (!live || me !== turn) return; pick.value = s.getAudioTracks()[0].getSettings().deviceId; if (pick.selectedIndex < 0) pick.selectedIndex = 0;
       const ac = wake(), an = ac.createAnalyser(); an.fftSize = 8192; const b = new Float32Array(8192); src = ac.createMediaStreamSource(s); src.connect(an); top = -90; let sound = performance.now();
       (function tick() { if (!live || me !== turn) return; an.getFloatTimeDomainData(b); tune.read(b, ac.sampleRate); let m = 0; for (let i = 6144; i < 8192; i++) m = Math.max(m, Math.abs(b[i])); const dB = 20 * Math.log10(m + 1e-5); if (dB > top || performance.now() - hold > 2500) { top = dB; hold = performance.now(); } if (dB > -80) sound = performance.now(); bar.style.width = Math.max(0, Math.min(100, (dB + 60) / 0.6)) + '%'; bar.className = top > -1 ? 'hot' : ''; meter.dataset.db = Math.round(top);

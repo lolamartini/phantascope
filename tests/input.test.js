@@ -6,7 +6,7 @@ go(async t => {
   await p.addInitScript(() => {
     window.fault = ['NotReadableError', 'Could not start audio source'];
     const M = navigator.mediaDevices;
-    M.enumerateDevices = async () => ['amp', 'laptop'].map(x => ({ kind: 'audioinput', deviceId: x, label: x }));
+    M.enumerateDevices = async () => ['amp', 'laptop'].map(x => ({ kind: 'audioinput', deviceId: window.hide ? '' : x, label: window.hide ? '' : x }));
     M.getUserMedia = async c => {
       const id = c.audio.deviceId ? c.audio.deviceId.exact : 'amp';
       if (id === window.gone) throw new DOMException('', 'OverconstrainedError');
@@ -27,6 +27,12 @@ go(async t => {
   ok('the dialog says so too', await says('would not start'));
   const options = await p.locator(pick + ' option').allTextContents();
   ok('the inputs are still listed', options.join() === 'Choose an input,amp,laptop', options);
+  ok('the exact error is shown', await says('NotReadableError: Could not start'));
+  await F(() => (window.hide = true));
+  await p.click('#inputDlg button:has-text("Try again")');
+  ok('with no list to show, it points to the one in the browser', await says('list inside the browser'));
+  await p.screenshot({ path: require('./harness.js').out + 'input.png' });
+  await F(() => (window.hide = false));
   await F(() => (fault = ['NotAllowedError', 'Permission denied by system']));
   await p.click('#inputDlg button:has-text("Try again")');
   ok('a block by the computer is told apart', await says('Your computer is blocking'));
