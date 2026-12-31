@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="phantascope-built" content="202612301523">
+<meta name="phantascope-built" content="202612312109">
 <title>Phantascope</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzFkMTUzMyIvPjxtYXNrIGlkPSJtIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9Ijk3IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE3Ny45OSAxMjUuMzRMMjA0LjYyIDEzMy45OU0xNDguMiAxNjYuMzRMMTY0LjY2IDE4OC45OU0xMDAgMTgyTDEwMCAyMTBNNTEuOCAxNjYuMzRMMzUuMzQgMTg4Ljk5TTIyLjAxIDEyNS4zNEwtNC42MiAxMzMuOTlNMjIuMDEgNzQuNjZMLTQuNjIgNjYuMDFNNTEuOCAzMy42NkwzNS4zNCAxMS4wMU0xMDAgMThMMTAwIC0xME0xNDguMiAzMy42NkwxNjQuNjYgMTEuMDFNMTc3Ljk5IDc0LjY2TDIwNC42MiA2Ni4wMSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjE3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjE1Ii8+PC9tYXNrPjxnIG1hc2s9InVybCgjbSkiPjxwYXRoIGZpbGw9IiNmZmU5YzkiIGQ9Ik0wIDBIMjAwVjIwMEgwWiIvPjxwYXRoIGZpbGw9IiNmZjhmNmIiIGQ9Ik0wIDc2LjYxQzggNzEuNDIgMTYgNjUuOTggMjQgNjEuODJDMzIgNTcuNjcgNDAgNTQuODUgNDggNTQuMTdDNTYgNTMuNDkgNjQgNTQuOTUgNzIgNTguMTNDODAgNjEuMzIgODggNjYuMiA5NiA3MS4zOUMxMDQgNzYuNTggMTEyIDgyLjAyIDEyMCA4Ni4xOEMxMjggOTAuMzMgMTM2IDkzLjE1IDE0NCA5My44M0MxNTIgOTQuNTEgMTYwIDkzLjA1IDE2OCA4OS44N0MxNzYgODYuNjggMTg0IDgxLjggMTkyIDc2LjYxQzIwMCA3MS40MiAyMDggNjUuOTggMjE2IDYxLjgyVjIwMEgwWiIvPjxwYXRoIGZpbGw9IiM4ZjdiZmYiIGQ9Ik0wIDExMC4wOUM4IDEwNi4zMyAxNiAxMDQuMDkgMjQgMTA0QzMyIDEwMy45MiA0MCAxMDUuOTkgNDggMTA5LjYzQzU2IDExMy4yNyA2NCAxMTguNDQgNzIgMTIzLjY3QzgwIDEyOC45MSA4OCAxMzQuMTUgOTYgMTM3LjkxQzEwNCAxNDEuNjcgMTEyIDE0My45MSAxMjAgMTQ0QzEyOCAxNDQuMDggMTM2IDE0Mi4wMSAxNDQgMTM4LjM3QzE1MiAxMzQuNzMgMTYwIDEyOS41NiAxNjggMTI0LjMzQzE3NiAxMTkuMDkgMTg0IDExMy44NSAxOTIgMTEwLjA5QzIwMCAxMDYuMzMgMjA4IDEwNC4wOSAyMTYgMTA0VjIwMEgwWiIvPjwvZz48L3N2Zz4=">
 <!-- Typefaces: Nunito and Young Serif, both under the SIL Open Font License 1.1 -->
@@ -2180,7 +2180,7 @@ function PHANTASCOPE_SUITE(A) {
   function stopRecording() { if (!rec) return; if (rec.mr.state !== 'inactive') return rec.mr.stop(); rec.mr.stream.getTracks().forEach(t => t.stop()); rec = null; recUI(); A.stopFilm(); status('Nothing was recorded.'); }   // the second case is a change of mind during the count-in
   async function record() {
     if (rec) return stopRecording();
-    let stream; try { stream = await A.openMic(); } catch (e) { return status('The microphone could not be used. Check that this page is allowed to use it.'); }
+    let stream; try { stream = await A.openMic(); } catch (e) { return status(A.micWhy(e)); }
     const mr = A.recorder(stream), parts = [], trk = A.film.trk, lp = A.looping(), from = lp ? lp.a : A.pos, T = A.film.tempo, click = T && T.on && A.prefs.click !== false ? { b: 60 / T.bpm, n: T.beats, at: T.at } : null; let at = from; rec = { mr, quiet: new Set(A.film.reels.filter(q => { if (!q.take || q.track !== trk || q.loose) return false; const [s, e] = span(q); return e > from + 0.05 && s < (lp ? lp.b : from + 1); }).map(q => q.id)) }; recUI();
     mr.ondataavailable = e => parts.push(e.data); mr.onstart = () => { const ac = A.wake(); if (A.fp) at = ac.currentTime - A.fp.base0 - (ac.outputLatency || 0) + A.lag('mic'); };
     mr.onstop = async () => {
@@ -2512,7 +2512,7 @@ function PHANTASCOPE_SUITE(A) {
   window.addEventListener('keydown', typed, true); window.addEventListener('keyup', e => { if (midi.keys.has(e.key.toLowerCase())) typed(e); }, true); window.addEventListener('blur', () => { midi.keys.clear(); if (midi.on && !take) allOff(); });
   async function startTake(sound) {
     const r = scoreR(); if (!r || take) return; let mic = null;
-    if (sound === true) try { mic = await A.openMic(); } catch (e) { return status('Nothing to record from. Plug in an interface or a microphone, and allow this page to use it.'); } stopPart(); A.stopFilm(); if (r.stale || !audio.has(r.id)) await render(r); await ready(); const quietly = !midi.keep, mixed = withBand(r) ? await song(r, quietly) : null, own = !mixed && !quietly && r.score.notes.length ? await A.pull(audio.get(r.id)) : null, back = mixed || (own ? [{ L: own[0], R: own[1] }] : []); if (!midi.on || take || A.room !== 'score' || !scoreR() || scoreR().id !== r.id) { if (mic) mic.getTracks().forEach(t => t.stop()); return; }
+    if (sound === true) try { mic = await A.openMic(); } catch (e) { return status(A.micWhy(e)); } stopPart(); A.stopFilm(); if (r.stale || !audio.has(r.id)) await render(r); await ready(); const quietly = !midi.keep, mixed = withBand(r) ? await song(r, quietly) : null, own = !mixed && !quietly && r.score.notes.length ? await A.pull(audio.get(r.id)) : null, back = mixed || (own ? [{ L: own[0], R: own[1] }] : []); if (!midi.on || take || A.room !== 'score' || !scoreR() || scoreR().id !== r.id) { if (mic) mic.getTracks().forEach(t => t.stop()); return; }
     const s = r.score, ac = A.wake(), beat = 60 / s.bpm, end = s.bars * s.beats, from = Math.min(midi.from - 1, s.bars - 1) * s.beats, go = ac.currentTime + 0.15 + s.beats * beat, t0 = go - from * beat, g = ac.createGain(), nodes = [g]; g.connect(ac.destination); const me = take = { id: r.id, s, t0, from, end, quietly, notes: [], nodes };
     for (let b = from - s.beats; b < end; b++) { if (b >= from && !midi.click) break; tock(ac, g, t0 + b * beat, !(b % s.beats)); }
     if (mic) { const mr = A.recorder(mic), parts = []; me.mic = mic; me.mr = mr; mr.ondataavailable = e => parts.push(e.data); mr.onstart = () => { me.m0 = ac.currentTime - (ac.outputLatency || 0) + A.lag('mic'); }; mr.onstop = () => { mic.getTracks().forEach(t => t.stop()); keepTake(me, new Blob(parts, { type: mr.mimeType })); }; mr.start(); }
@@ -3095,7 +3095,7 @@ const PHANTASCOPE_LIGHTS = A => {
   async function listen(kind) {
     try { const s = kind === 'mic' ? await A.openMic() : await navigator.mediaDevices.getDisplayMedia({ video: true, audio: { suppressLocalAudioPlayback: false } }); if (!s.getAudioTracks().length) { s.getTracks().forEach(t => t.stop()); return say('That was shared without its sound. Try again, and switch on “Also share audio”.'); }
       stop(); if (A.fp) A.stopFilm(); stopLive(); wake(); const an = ac.createAnalyser(), from = ac.createMediaStreamSource(s); an.fftSize = 2048; from.connect(an); live = { s, an, src: from, kind, ear: SND.ear(ac.sampleRate), w: new Float32Array(2048), O: [], ph: 0, n: 0, lag: 30, q: 0, t: 0 }; s.getAudioTracks()[0].onended = () => { stopLive(); say('The sound has stopped.'); build(); }; build(); say(kind === 'mic' ? 'Listening to the microphone' : 'Listening to the computer');
-    } catch (e) { say(e.name === 'NotAllowedError' ? 'It was not allowed to listen.' : 'There was nothing to listen to.'); }
+    } catch (e) { say(kind === 'mic' ? A.micWhy(e) : e.name === 'NotAllowedError' ? 'It was not allowed to listen.' : 'There was nothing to listen to.'); }
   }
   function stopLive() { if (!live) return; live.s.getTracks().forEach(t => t.stop()); live.src.disconnect(); live = null; director = null; deck(); }
   // what the music is doing at this moment. With nothing playing, a pretend beat keeps the patterns moving while you design
@@ -4153,7 +4153,7 @@ function PHANTASCOPE_EXAMPLES(T) {
         mr.ondataavailable = e => parts.push(e.data);
         mr.onstop = () => { const tgt = rec.layer; rec = null; stream.getTracks().forEach(t => t.stop()); if (patch.layers.includes(tgt)) take(new Blob(parts, { type: mr.mimeType }), 'Recording ' + new Date().toTimeString().slice(0, 8).replace(/:/g, '.')); else buildLayers(); };
         rec = { mr, layer: l }; mr.start(); buildLayers(); status('Recording from the microphone. Press Stop recording when you are done.');
-      } catch (e) { status('The microphone could not be used. Check that this page is allowed to use it.'); }
+      } catch (e) { status(micWhy(e)); }
     };
     return h('div', { class: 'sample' },
       h('span', {}, l.p.sample ? l.sname : l.sname ? `Load ${l.sname} again to hear this layer.` : 'No recording loaded, so this layer is silent.'), file,
@@ -5286,8 +5286,16 @@ function PHANTASCOPE_EXAMPLES(T) {
   // ---------- what to record from ----------
   async function openMic() {
     const want = { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, M = navigator.mediaDevices;
-    if (prefs.mic) try { return await M.getUserMedia({ audio: Object.assign({ deviceId: { exact: prefs.mic } }, want) }); } catch (e) { if (e.name === 'NotAllowedError') throw e; }   // it may have been unplugged, so fall back to whatever is there
+    if (prefs.mic) try { return await M.getUserMedia({ audio: Object.assign({ deviceId: { exact: prefs.mic } }, want) }); } catch (e) { if (e.name !== 'OverconstrainedError' && e.name !== 'NotFoundError') throw e; }   // it was unplugged, so fall back to whatever is there. One that is there but will not start is reported instead, so that the wrong input is never recorded
     return M.getUserMedia({ audio: want });
+  }
+  // why an input did not open: a refusal by the browser, a refusal by the computer, and a device that will not start each need a different fix
+  function micWhy(e) {
+    if (e.name === 'NotFoundError') return 'Nothing to record from was found. Plug in a microphone or an interface, then try again.';
+    if (e.name === 'NotAllowedError' && /system/i.test(e.message)) return 'Your computer is blocking the microphone for this browser. On Windows, open Settings, Privacy & security, Microphone, and let desktop apps use it. Then try again.';
+    if (e.name === 'NotAllowedError') return 'This page is not allowed to use the microphone. Allow it beside the address bar, then try again.';
+    if (e.name === 'NotReadableError' || e.name === 'AbortError') return 'That input is there, but it would not start. Close other apps that may be using it, unplug it and plug it back in, or choose another input in Set up input.';
+    return `The input could not be opened (${e.name}: ${e.message}).`;
   }
   const recorder = s => new MediaRecorder(s, { audioBitsPerSecond: 256000 }), lag = k => (prefs['lag_' + k] || 0) / 1000;
   // a guitar in the first socket of an interface arrives on the left only, so a silent side borrows the other one
@@ -5311,15 +5319,18 @@ function PHANTASCOPE_EXAMPLES(T) {
     if (document.querySelector('#inputDlg')) return; const d = h('dialog', { id: 'inputDlg' }), pick = h('select', { 'aria-label': 'Record from' }), bar = h('i'), meter = h('div', { class: 'level', role: 'img', 'aria-label': 'Input level' }, bar), say = h('p', { class: 'dim' }, 'Allow this page to use your microphone to see its level.'); let stream = null, src = null, live = true, top = -90, hold = 0, turn = 0;
     const count = h('input', { type: 'checkbox', id: 'countIn' }); count.checked = prefs.click !== false; count.onchange = () => { prefs.click = count.checked; keepPrefs(); };
     const tune = tuner(), shut = () => { if (src) src.disconnect(); if (stream) stream.getTracks().forEach(t => t.stop()); src = stream = null; };
+    const again = h('button', { class: 'mini', hidden: true, onclick: () => open() }, 'Try again');
+    // the inputs can be listed even when the chosen one will not open, so that another can be chosen. Before permission is given they have no ids, and are left out
+    const list = async () => { const L = (await navigator.mediaDevices.enumerateDevices()).filter(x => x.kind === 'audioinput' && x.deviceId); pick.textContent = ''; L.forEach((x, i) => pick.append(h('option', { value: x.deviceId }, x.label || 'Input ' + (i + 1)))); };
     const open = async () => {
-      const me = ++turn; shut(); let s; try { s = await openMic(); } catch (e) { if (live) say.textContent = e.name === 'NotFoundError' ? 'Nothing to record from was found. Plug in a microphone or an interface, then open this again.' : 'This page is not allowed to use the microphone. Allow it beside the address bar, then open this again.'; return; } if (!live || me !== turn) return s.getTracks().forEach(t => t.stop()); stream = s;
-      const L = (await navigator.mediaDevices.enumerateDevices()).filter(x => x.kind === 'audioinput'), now = s.getAudioTracks()[0].getSettings().deviceId; pick.textContent = ''; L.forEach((x, i) => pick.append(h('option', { value: x.deviceId }, x.label || 'Input ' + (i + 1)))); pick.value = now; if (pick.selectedIndex < 0) pick.selectedIndex = 0;
-      const ac = wake(), an = ac.createAnalyser(); an.fftSize = 8192; const b = new Float32Array(8192); src = ac.createMediaStreamSource(s); src.connect(an); top = -90;
-      (function tick() { if (!live || me !== turn) return; an.getFloatTimeDomainData(b); tune.read(b, ac.sampleRate); let m = 0; for (let i = 6144; i < 8192; i++) m = Math.max(m, Math.abs(b[i])); const dB = 20 * Math.log10(m + 1e-5); if (dB > top || performance.now() - hold > 2500) { top = dB; hold = performance.now(); } bar.style.width = Math.max(0, Math.min(100, (dB + 60) / 0.6)) + '%'; bar.className = top > -1 ? 'hot' : ''; meter.dataset.db = Math.round(top);
-        say.textContent = top > -1 ? 'Too loud: it is distorting. Turn it down on the interface.' : top > -24 ? 'That is a good level.' : top > -50 ? 'Quiet. Turn it up a little if you can.' : 'Play something. Your loudest moment should reach the last third of the bar.'; requestAnimationFrame(tick); })();
+      const me = ++turn; shut(); again.hidden = true; let s; try { s = await openMic(); } catch (e) { if (!live || me !== turn) return; say.textContent = micWhy(e); bar.style.width = 0; again.hidden = false; await list(); if (live && me === turn) { pick.prepend(h('option', { value: '', disabled: true }, pick.length ? 'Choose an input' : 'No inputs to show')); pick.selectedIndex = 0; } return; } if (!live || me !== turn) return s.getTracks().forEach(t => t.stop()); stream = s;
+      await list(); if (!live || me !== turn) return; pick.value = s.getAudioTracks()[0].getSettings().deviceId; if (pick.selectedIndex < 0) pick.selectedIndex = 0;
+      const ac = wake(), an = ac.createAnalyser(); an.fftSize = 8192; const b = new Float32Array(8192); src = ac.createMediaStreamSource(s); src.connect(an); top = -90; let sound = performance.now();
+      (function tick() { if (!live || me !== turn) return; an.getFloatTimeDomainData(b); tune.read(b, ac.sampleRate); let m = 0; for (let i = 6144; i < 8192; i++) m = Math.max(m, Math.abs(b[i])); const dB = 20 * Math.log10(m + 1e-5); if (dB > top || performance.now() - hold > 2500) { top = dB; hold = performance.now(); } if (dB > -80) sound = performance.now(); bar.style.width = Math.max(0, Math.min(100, (dB + 60) / 0.6)) + '%'; bar.className = top > -1 ? 'hot' : ''; meter.dataset.db = Math.round(top);
+        say.textContent = top > -1 ? 'Too loud: it is distorting. Turn it down on the interface.' : top > -24 ? 'That is a good level.' : top > -50 ? 'Quiet. Turn it up a little if you can.' : performance.now() - sound > 4000 ? 'This input is open, but completely silent. Check its volume, its mute switch, and the cable, or choose another input above.' : 'Play something. Your loudest moment should reach the last third of the bar.'; requestAnimationFrame(tick); })();
     };
     pick.onchange = () => { prefs.mic = pick.value; keepPrefs(); open(); }; const o = { mic: prefs.lag_mic || 0, keys: prefs.lag_keys || 0 }, nudge = (k, label) => ctl({ k, label, min: -300, max: 300, def: 0, step: 5, unit: 'ms' }, o, () => { prefs['lag_' + k] = o[k]; keepPrefs(); });
-    d.append(h('h2', {}, 'Recording input'), h('div', { class: 'form' }, h('label', {}, 'Record from', pick)), meter, say, h('h3', { class: 'sub' }, 'Tuner'), tune, h('label', { class: 'check', title: 'In Arrange this follows Bars. In Score it has its own switch' }, count, ' Count in and click when recording in Arrange with Bars on'), h('h3', { class: 'sub' }, 'If your takes land early or late'), h('p', { class: 'dim small' }, 'Move them left (minus) if they land late, right if they land early. It applies to the next take.'), nudge('mic', 'Guitar, voice'), nudge('keys', 'Played notes'), h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => d.close() }, 'Done')));
+    d.append(h('h2', {}, 'Recording input'), h('div', { class: 'form' }, h('label', {}, 'Record from', pick)), meter, say, again, h('h3', { class: 'sub' }, 'Tuner'), tune, h('label', { class: 'check', title: 'In Arrange this follows Bars. In Score it has its own switch' }, count, ' Count in and click when recording in Arrange with Bars on'), h('h3', { class: 'sub' }, 'If your takes land early or late'), h('p', { class: 'dim small' }, 'Move them left (minus) if they land late, right if they land early. It applies to the next take.'), nudge('mic', 'Guitar, voice'), nudge('keys', 'Played notes'), h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => d.close() }, 'Done')));
     d.onclose = () => { live = false; shut(); d.remove(); }; document.body.append(d); d.showModal(); open();
   }
   async function openExample(x) {
@@ -5427,7 +5438,7 @@ function PHANTASCOPE_EXAMPLES(T) {
   // ---------- start ----------
   suite = PHANTASCOPE_SUITE({
     h, $, D, MX, SR, C, keepVideo, wide: () => wake().destination.maxChannelCount >= 6, get listen() { return prefs.listen || 'head'; }, set listen(v) { prefs.listen = v; keepPrefs(); refilm(); }, ctl, status, tc, tcf, parseTC, noteMark, download, wavHeader, pcm24, decode, ask, instrument, clockAt, speaker, audio, keepAudio, pull, tool, fontOf, region, plain, newId, clone, layer, base, keepClip, clipBlobs, clips, sendAsset, defs,
-    nameBox, levelBox, prefs, keepPrefs, openMic, recorder, evenMic, lag, setupInput, saveAs,
+    nameBox, levelBox, prefs, keepPrefs, openMic, micWhy, recorder, evenMic, lag, setupInput, saveAs,
     dock, scopeIn, scope: drawGhostLive, making, save, saveSoon, buildFilm, viewArr, refilm, refilmSoon, mixChanged, playFilm, stopFilm, goTo, setRoom, choose, ensureAudio, trackChunk, filmSpan, onFilm, rStart, rLen, rEnd, pOf, looping, copyRegion, isLab, aud, KIND, setStart, wake, selI, switchReel, storeCurrent,
     get film() { return film; }, get room() { return room; }, get fp() { return fp; }, get pos() { return filmPos; }, get gr() { return gr; }, get exporting() { return exporting; }, set exporting(v) { exporting = v; document.body.classList.toggle('exporting', v); }, get sel() { return sel; }, set sel(v) { sel = v; }
   });
@@ -5436,7 +5447,7 @@ function PHANTASCOPE_EXAMPLES(T) {
     const b = 60 / T.bpm, k0 = -Math.floor(T.at / b + 1e-6), beats = []; for (let k = k0; T.at + k * b < end; k++) if (T.at + k * b >= -1e-6) beats.push(Math.max(0, T.at + k * b)); const first = Math.round((beats[0] - T.at) / b); return { beats, meter: T.beats, down: ((-first % T.beats) + T.beats) % T.beats, bpm: T.bpm };
   };
   let skAt = 0, skWas = ''; const songKey = quick => { const t = performance.now(); if (quick && t - skAt < 500) return skWas; skAt = t; return skWas = JSON.stringify([film.tracks, film.mix, film.tempo || 0, onFilm().map(i => { const r = film.reels[i], a = aud(r); return [Object.assign({}, r, { b: 0, name: 0 }), rStart(i), a ? a.n + ':' + a.wave.reduce((s, v, k) => (s * 31 + Math.round(v * 9999) * (k + 1)) % 1000003, 7) : 0]; })]); };
-  lights = PHANTASCOPE_LIGHTS({ status, dock, save, saveAs, download, wake, scopeIn, openMic, ensureAudio, filmSpan, onFilm, playFilm, stopFilm, goTo, clock: filmNow, songKey, barsOf, SR, renderRange: (a, b, c) => suite.renderRange(a, b, c), importAudio: (f, t) => suite.importAudio(f, t), space: () => $('#playFilm').click(), get film() { return film; }, get room() { return room; }, get fp() { return fp; }, get exporting() { return exporting; } });
+  lights = PHANTASCOPE_LIGHTS({ status, dock, save, saveAs, download, wake, scopeIn, openMic, micWhy, ensureAudio, filmSpan, onFilm, playFilm, stopFilm, goTo, clock: filmNow, songKey, barsOf, SR, renderRange: (a, b, c) => suite.renderRange(a, b, c), importAudio: (f, t) => suite.importAudio(f, t), space: () => $('#playFilm').click(), get film() { return film; }, get room() { return room; }, get fp() { return fp; }, get exporting() { return exporting; } });
   buildAdd(); defaultImage(); buildSamples(); commitPaint(true);
   (async () => {
     await idb.open();

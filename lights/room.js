@@ -48,7 +48,7 @@ const PHANTASCOPE_LIGHTS = A => {
   async function listen(kind) {
     try { const s = kind === 'mic' ? await A.openMic() : await navigator.mediaDevices.getDisplayMedia({ video: true, audio: { suppressLocalAudioPlayback: false } }); if (!s.getAudioTracks().length) { s.getTracks().forEach(t => t.stop()); return say('That was shared without its sound. Try again, and switch on “Also share audio”.'); }
       stop(); if (A.fp) A.stopFilm(); stopLive(); wake(); const an = ac.createAnalyser(), from = ac.createMediaStreamSource(s); an.fftSize = 2048; from.connect(an); live = { s, an, src: from, kind, ear: SND.ear(ac.sampleRate), w: new Float32Array(2048), O: [], ph: 0, n: 0, lag: 30, q: 0, t: 0 }; s.getAudioTracks()[0].onended = () => { stopLive(); say('The sound has stopped.'); build(); }; build(); say(kind === 'mic' ? 'Listening to the microphone' : 'Listening to the computer');
-    } catch (e) { say(e.name === 'NotAllowedError' ? 'It was not allowed to listen.' : 'There was nothing to listen to.'); }
+    } catch (e) { say(kind === 'mic' ? A.micWhy(e) : e.name === 'NotAllowedError' ? 'It was not allowed to listen.' : 'There was nothing to listen to.'); }
   }
   function stopLive() { if (!live) return; live.s.getTracks().forEach(t => t.stop()); live.src.disconnect(); live = null; director = null; deck(); }
   // what the music is doing at this moment. With nothing playing, a pretend beat keeps the patterns moving while you design
